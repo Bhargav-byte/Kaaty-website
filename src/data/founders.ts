@@ -47,7 +47,7 @@ export const FOUNDERS: Founder[] = [
     company: 'BENVORA GROUPS PVT LTD & KAATY',
     image: '/images/founders/nishanth.jpg',
     initials: 'NM',
-    linkedin: 'https://www.linkedin.com/company/kaaty/',
+    linkedin: 'https://www.linkedin.com/in/nishanthmariyada/',
     bio: "Nishanth Mariyada is the Co-Founder and Director of Benvora Groups Pvt. Ltd. and Co-Founder of KAATY. He plays a core role in the engineering and technical development of the company's software products. Working closely with Bhargav, he drives the implementation of product requirements, core full-stack development, system integration, and technical execution powering the interconnected technology ecosystem behind KAATY and Benvora.",
     quote:
       'Translating product requirements into robust, interconnected software through relentless technical craftsmanship.',
