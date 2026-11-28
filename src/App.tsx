@@ -14,6 +14,7 @@ import { KaatyTokenBoardPage } from './components/KaatyTokenBoardPage'
 import { KaatyMobileAppPage } from './components/KaatyMobileAppPage'
 import { KaatyQrOrderingPage } from './components/KaatyQrOrderingPage'
 import { KaatyBusinessAppPage } from './components/KaatyBusinessAppPage'
+import { AboutUsPage } from './components/AboutUsPage'
 import { ProductIndustriesSection } from './components/ProductIndustriesSection'
 import { IndustrySolutionCard } from './components/IndustrySolutionCard'
 import { INDUSTRY_SOLUTIONS } from './data/industrySolutions'
@@ -2317,101 +2318,6 @@ function PricingPage() {
   )
 }
 
-const STATS = [
-  { v: '0 sec', l: 'Counter-to-kitchen sync', icon: 'refresh-cw' },
-  { v: '80%', l: 'Less queue wait time', icon: 'timer' },
-  { v: '100%', l: 'UPI fraud screenshots blocked', icon: 'shield-check' },
-  { v: '15+', l: 'Connected products & modules', icon: 'layers' },
-]
-
-function AboutContent() {
-  return (
-    <section className="py-20 sm:py-24">
-      <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div className="reveal">
-            <Eyebrow>Our story</Eyebrow>
-            <h2 className="mt-5 font-display text-[clamp(1.9rem,3.8vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-.025em] text-navy">
-              Built From Real <span className="gradient-text">Campus Problems</span>
-            </h2>
-            <div className="mt-6 space-y-4 text-[15.5px] leading-relaxed text-navy-600">
-              <p>
-                Kaaty started inside high-volume college campuses to solve real operational stress:
-                fake payment screenshots, long lines, and communication bottlenecks between the
-                front counter and the kitchen.
-              </p>
-              <p>
-                By building a real-time connected platform, we completely eliminated waiting times
-                and secured revenue leakage points.
-              </p>
-              <p>
-                Today, that same robust engine powers restaurants, cafes, multi-vendor food courts,
-                hotels and educational institutions across the region — through a single, complete
-                food-tech ecosystem.
-              </p>
-            </div>
-            <div className="mt-7 inline-flex items-center gap-3 rounded-2xl border border-navy-100 bg-navy-50/60 px-5 py-3.5">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-navy-900 text-white">
-                <Icon name="building-2" size={17} />
-              </span>
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">
-                  A product by
-                </div>
-                <div className="font-display text-[15px] font-bold text-navy">
-                  Benvora Groups Private Limited
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="reveal grid grid-cols-2 gap-4">
-            {STATS.map((s, i) => (
-              <div
-                key={s.l}
-                className={`rounded-2xl border border-navy-100 bg-white p-6 shadow-soft ${i % 2 ? 'sm:mt-6' : ''}`}
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
-                  <Icon name={s.icon} size={20} />
-                </span>
-                <div className="mt-4 font-display text-[clamp(1.7rem,3vw,2.2rem)] font-extrabold tracking-tight text-navy">
-                  {s.v}
-                </div>
-                <div className="mt-1 text-[13.5px] font-medium leading-snug text-navy-500">
-                  {s.l}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function AboutPage() {
-  return (
-    <>
-      <section className="relative overflow-hidden pt-[136px] sm:pt-[152px]">
-        <div className="pointer-events-none absolute inset-0 grid-bg grid-bg-fade" />
-        <Container className="relative pb-2 text-center">
-          <Eyebrow className="mx-auto">About Kaaty</Eyebrow>
-          <h1 className="mx-auto mt-5 max-w-3xl font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-.03em] text-navy">
-            A complete food-tech ecosystem —{' '}
-            <span className="gradient-text">not just billing software</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-[clamp(1rem,1.4vw,1.18rem)] text-navy-500">
-            We connect every part of a food business in real time, from the counter to the kitchen
-            to the customer phone.
-          </p>
-        </Container>
-      </section>
-      <AboutContent />
-      <Testimonials />
-      <DemoForm />
-    </>
-  )
-}
-
 const FAQS = [
   {
     q: 'Is Kaaty just a POS, or a full platform?',
@@ -4300,7 +4206,10 @@ function renderRoute(pathname: string) {
     return <PricingPage />
   }
   if (seg[0] === 'resources') return <ResourcesPage />
-  if (seg[0] === 'about') return <AboutPage />
+  if (seg[0] === 'about' || seg[0] === 'about-us') {
+    trackEvent('page_view', { path: `/${seg[0]}` })
+    return <AboutUsPage />
+  }
   if (seg[0] === 'demo') return <ContactPage />
   if (seg[0] === 'products' && seg[1]) {
     const prodSlug = seg[1] === 'analytics' ? 'business' : seg[1]

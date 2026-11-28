@@ -41,13 +41,23 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/about': {
-    title: 'About Kaaty — Operating System for Modern Food Businesses',
+    title: 'About Us | KAATY — Built for Physical Spaces',
     description:
-      'Founded to eliminate campus canteen queues and billing chaos, Kaaty now powers high-volume food outlets across India.',
+      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), the food-tech platform engineered for speed in high-volume physical spaces.',
     canonical: `${BASE_URL}/about`,
-    ogTitle: 'About Kaaty — The Food-Tech Operating System',
+    ogTitle: 'About Us | KAATY — Built for Physical Spaces',
     ogDescription:
-      'The story behind Kaaty: built in campus kitchens to streamline fast-paced food operations.',
+      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), simplifying campus dining, food courts, and physical food operations.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/about-us': {
+    title: 'About Us | KAATY — Built for Physical Spaces',
+    description:
+      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), the food-tech platform engineered for speed in high-volume physical spaces.',
+    canonical: `${BASE_URL}/about`,
+    ogTitle: 'About Us | KAATY — Built for Physical Spaces',
+    ogDescription:
+      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), simplifying campus dining, food courts, and physical food operations.',
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/resources': {

@@ -38,10 +38,16 @@ const ROUTE_CONTENT = {
     cta: 'Submit Demo Request',
   },
   '/about': {
-    heading: 'Built in Campus Canteens to Modernize Food Operations',
+    heading: 'Built for physical spaces. Engineered for speed.',
     subheading:
-      'Founded to solve high-volume peak rush queues, Kaaty has evolved into a horizontal F&B operating platform.',
-    cta: 'Learn Our Story',
+      'Kaaty (by Benvora Groups Pvt. Ltd.) is a digital ordering and operations platform simplifying campus dining, food courts, and high-volume physical spaces.',
+    cta: 'Meet the Founders',
+  },
+  '/about-us': {
+    heading: 'Built for physical spaces. Engineered for speed.',
+    subheading:
+      'Kaaty (by Benvora Groups Pvt. Ltd.) is a digital ordering and operations platform simplifying campus dining, food courts, and high-volume physical spaces.',
+    cta: 'Meet the Founders',
   },
   '/resources': {
     heading: 'Resources, Guides & Food-Tech Playbooks',
