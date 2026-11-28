@@ -1,7 +1,6 @@
 import React from 'react'
 import { Container, Eyebrow, SectionHead, Button } from './Primitives'
 import { Icon } from './Icon'
-import { trackEvent } from '../lib/analytics'
 
 import { FOUNDERS, type Founder } from '../data/founders'
 
@@ -61,9 +60,9 @@ function PortraitCard({ founder, className = '' }: { founder: Founder; className
 
   return (
     <div
-      className={`relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px] aspect-[4/5] overflow-hidden rounded-3xl border border-navy-100 bg-gradient-to-br from-navy-50/80 via-white to-navy-100/50 p-2 shadow-soft transition-all duration-300 hover:shadow-lift ${className}`}
+      className={`relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[400px] aspect-[4/5] overflow-hidden rounded-3xl border border-gray-200/80 bg-gray-50/80 p-2.5 shadow-soft transition-all duration-300 hover:shadow-lift ${className}`}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-2xl bg-navy-950 flex flex-col items-center justify-center">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl bg-gray-100 border border-gray-200 flex flex-col items-center justify-center">
         {!imageError ? (
           <img
             src={founder.image}
@@ -73,11 +72,11 @@ function PortraitCard({ founder, className = '' }: { founder: Founder; className
             loading="lazy"
           />
         ) : (
-          <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0B0F17] via-[#111622] to-[#1A2234]">
-            {/* Concentric dashed ring matching the reference modal design */}
-            <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-dashed border-kaaty-500/40 bg-navy-900/40 p-3">
-              <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-navy-900/90 shadow-inner ring-1 ring-white/10">
-                <span className="font-display text-2xl font-extrabold tracking-widest text-white">
+          <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center bg-gray-100">
+            {/* Concentric dashed ring with clean light theme styling */}
+            <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-dashed border-gray-300 bg-white/70 p-3 shadow-xs">
+              <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-gray-200/80">
+                <span className="font-display text-2xl font-extrabold tracking-widest text-navy">
                   {founder.initials}
                 </span>
                 <span className="mt-1 h-1.5 w-1.5 rounded-full bg-kaaty-500" />
@@ -85,11 +84,11 @@ function PortraitCard({ founder, className = '' }: { founder: Founder; className
             </div>
 
             <div className="mt-6">
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-kaaty-400">
-                Benvora & Kaaty
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-kaaty-600">
+                Benvora &amp; Kaaty
               </span>
-              <div className="mt-1 font-display text-lg font-bold text-white">{founder.name}</div>
-              <div className="mt-1 text-[12px] font-medium text-navy-300">{founder.roleShort}</div>
+              <div className="mt-1 font-display text-lg font-bold text-navy">{founder.name}</div>
+              <div className="mt-1 text-[12px] font-medium text-navy-500">{founder.roleShort}</div>
             </div>
           </div>
         )}
@@ -98,146 +97,7 @@ function PortraitCard({ founder, className = '' }: { founder: Founder; className
   )
 }
 
-function FounderModal({ founder, onClose }: { founder: Founder | null; onClose: () => void }) {
-  React.useEffect(() => {
-    if (!founder) return
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'unset'
-    }
-  }, [founder, onClose])
-
-  if (!founder) return null
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="founder-modal-name"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4 sm:p-6 lg:p-8"
-    >
-      <div
-        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      <div className="relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-[#0D1117] p-6 shadow-2xl sm:p-8 lg:p-10 text-white animate-in fade-in zoom-in-95 duration-200">
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          aria-label="Close modal"
-          className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full bg-white/5 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white sm:right-6 sm:top-6"
-        >
-          <Icon name="x" size={18} />
-        </button>
-
-        <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-10 items-start">
-          {/* Left Column: Portrait Card */}
-          <div className="flex flex-col items-center">
-            <div className="relative aspect-[3/4] w-full max-w-[260px] overflow-hidden rounded-2xl border border-white/10 bg-[#141A24] flex items-center justify-center shadow-lg">
-              <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0B0F17] via-[#111622] to-[#1A2234]">
-                <div className="relative flex h-32 w-32 items-center justify-center rounded-full border border-dashed border-kaaty-500/40 bg-navy-900/40 p-3">
-                  <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-navy-900/90 shadow-inner ring-1 ring-white/10">
-                    <span className="font-display text-2xl font-extrabold tracking-widest text-white">
-                      {founder.initials}
-                    </span>
-                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-kaaty-500" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Founder Details */}
-          <div className="flex flex-col">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
-              {founder.company}
-            </span>
-            <span className="mt-1 text-[13px] font-bold uppercase tracking-wider text-kaaty-500">
-              {founder.roleShort}
-            </span>
-            <h2
-              id="founder-modal-name"
-              className="mt-1 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl"
-            >
-              {founder.name}
-            </h2>
-
-            {/* Quote with left orange accent border */}
-            <div className="my-4 border-l-2 border-kaaty-500 pl-4 py-0.5">
-              <p className="italic text-[#F8E7C0] text-[14px] sm:text-[14.5px] leading-relaxed">
-                "{founder.quote}"
-              </p>
-            </div>
-
-            {/* Bio Paragraph */}
-            <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-zinc-300">
-              {founder.bio}
-            </p>
-
-            {/* Areas of Responsibility */}
-            <div className="mt-6 pt-5 border-t border-white/10">
-              <h3 className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-kaaty-500 mb-3">
-                Areas of Responsibility
-              </h3>
-              <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-                {founder.responsibilities.map((r, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-[13px] text-zinc-200">
-                    <span className="text-kaaty-500 font-bold shrink-0">→</span>
-                    <span>{r}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-3 pt-5 border-t border-white/10">
-              {founder.website && (
-                <a
-                  href={founder.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('cta_click', {
-                      cta_text: 'Personal Website',
-                      cta_target: founder.website,
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-[12.5px] font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
-                >
-                  Personal Website ↗
-                </a>
-              )}
-              <a
-                href={founder.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('cta_click', {
-                    cta_text: 'Founder LinkedIn',
-                    cta_target: founder.linkedin,
-                  })
-                }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-[12.5px] font-semibold text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
-  const [activeModalFounder, setActiveModalFounder] = React.useState<Founder | null>(null)
   const [internalJourneyOpen, setInternalJourneyOpen] = React.useState(false)
   const [bhargav, nishanth] = FOUNDERS
 
@@ -286,38 +146,9 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
                   {bhargav.title}
                 </p>
 
-                {/* Social & Action Links */}
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                {/* Social Links */}
+                <div className="mt-4 flex items-center">
                   <LinkedInButton href={bhargav.linkedin} name={bhargav.name} />
-                  {bhargav.website && (
-                    <a
-                      href={bhargav.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent('cta_click', {
-                          cta_text: 'Personal Website',
-                          cta_target: bhargav.website,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-navy-700 shadow-xs transition-colors hover:border-kaaty-300 hover:text-kaaty-600"
-                    >
-                      <span>Personal Website</span>
-                      <span className="text-[11px] text-navy-400">↗</span>
-                    </a>
-                  )}
-                  <button
-                    onClick={() => {
-                      setActiveModalFounder(bhargav)
-                      trackEvent('cta_click', {
-                        cta_text: 'View Responsibilities - Bhargav',
-                      })
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-navy-50/70 px-3.5 py-1.5 text-[12.5px] font-semibold text-navy-700 transition-all hover:border-kaaty-200 hover:bg-kaaty-50 hover:text-kaaty-600"
-                  >
-                    <span>View Responsibilities</span>
-                    <span className="text-[11px]">→</span>
-                  </button>
                 </div>
 
                 <p className="mt-5 text-[15.5px] sm:text-[16px] leading-relaxed text-navy-600">
@@ -346,21 +177,9 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
                   {nishanth.title}
                 </p>
 
-                {/* Social & Action Links */}
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                {/* Social Links */}
+                <div className="mt-4 flex items-center">
                   <LinkedInButton href={nishanth.linkedin} name={nishanth.name} />
-                  <button
-                    onClick={() => {
-                      setActiveModalFounder(nishanth)
-                      trackEvent('cta_click', {
-                        cta_text: 'View Responsibilities - Nishanth',
-                      })
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-navy-50/70 px-3.5 py-1.5 text-[12.5px] font-semibold text-navy-700 transition-all hover:border-kaaty-200 hover:bg-kaaty-50 hover:text-kaaty-600"
-                  >
-                    <span>View Responsibilities</span>
-                    <span className="text-[11px]">→</span>
-                  </button>
                 </div>
 
                 <p className="mt-5 text-[15.5px] sm:text-[16px] leading-relaxed text-navy-600">
@@ -511,9 +330,6 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
           </div>
         </Container>
       </section>
-
-      {/* ── Interactive Modal for Founder Details & Responsibilities ── */}
-      <FounderModal founder={activeModalFounder} onClose={() => setActiveModalFounder(null)} />
 
       {/* ── Startup Journey Report Modal ── */}
       {internalJourneyOpen && (
