@@ -15,6 +15,7 @@ import { KaatyMobileAppPage } from './components/KaatyMobileAppPage'
 import { KaatyQrOrderingPage } from './components/KaatyQrOrderingPage'
 import { KaatyBusinessAppPage } from './components/KaatyBusinessAppPage'
 import { AboutUsPage } from './components/AboutUsPage'
+import { StartupJourneyModal } from './components/StartupJourneyModal'
 import { ProductIndustriesSection } from './components/ProductIndustriesSection'
 import { IndustrySolutionCard } from './components/IndustrySolutionCard'
 import { INDUSTRY_SOLUTIONS } from './data/industrySolutions'
@@ -4069,111 +4070,7 @@ function Home() {
 }
 
 function JourneyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  if (!isOpen) return null
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12">
-      <div
-        className="absolute inset-0 bg-navy-900/40 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      />
-      <div className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-navy-100 px-6 py-4 sm:px-8">
-          <h2 className="font-display text-[18px] font-bold text-navy">Startup Journey Report</h2>
-          <button
-            onClick={onClose}
-            className="grid h-10 w-10 place-items-center rounded-full bg-navy-50 text-navy-500 transition-colors hover:bg-navy-100 hover:text-navy-900"
-          >
-            <Icon name="x" size={20} />
-          </button>
-        </div>
-
-        <div className="overflow-y-auto p-6 sm:p-10">
-          <div className="mb-10 text-center">
-            <Eyebrow className="mx-auto">Our Story</Eyebrow>
-            <h1 className="mx-auto mt-4 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold leading-[1.1] tracking-[-.03em] text-navy">
-              The Story Behind <span className="gradient-text">Kaaty</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-[16px] text-navy-500 sm:text-[18px]">
-              From Solving College Canteen Queues to Building India's Smart Campus Ecosystem.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4 text-[14px] text-navy-400 sm:gap-6">
-              <div className="flex items-center gap-2">
-                <Icon name="user" size={16} />
-                <span>Founders: Bhargav P. & Nishanth M.</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Icon name="calendar" size={16} />
-                <span>Aug 2026</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="prose prose-lg mx-auto prose-headings:font-display prose-headings:font-bold prose-h2:text-navy prose-p:text-navy-600 prose-li:text-navy-600">
-            <h2>The Problem</h2>
-            <p>
-              Every successful startup begins with a problem, and KAATY is no exception. The idea
-              emerged from a simple everyday experience shared by thousands of college students.
-              During their first year at KG Reddy College of Engineering and Technology, the
-              founding team regularly experienced long queues at the college canteen. This daily
-              inconvenience prompted a simple but powerful question:{' '}
-              <em>
-                "Why should students spend their valuable break time standing in queues just to
-                order food?"
-              </em>
-            </p>
-
-            <h2>Our Solution Evolution</h2>
-            <p>
-              This realization transformed KAATY from a basic ordering application into a
-              comprehensive SaaS solution capable of managing every stage of the food service
-              process. What started as a paper prototype evolved through:
-            </p>
-            <ul>
-              <li>
-                <strong>Phase 1:</strong> A simple Android app to view menus and order.
-              </li>
-              <li>
-                <strong>Phase 2:</strong> Adding a dashboard for the canteen staff to accept orders.
-              </li>
-              <li>
-                <strong>Phase 3:</strong> Integrating a Kitchen Display System (KDS) to eliminate
-                paper tokens.
-              </li>
-              <li>
-                <strong>Phase 4:</strong> Developing Vendor Dashboards and Business Analytics for
-                administrators.
-              </li>
-            </ul>
-
-            <h2>Pilot Deployment & Validation</h2>
-            <p>
-              The pilot deployment at KG Reddy College of Engineering and Technology provided
-              crucial validation for our ecosystem. The results spoke for themselves:
-            </p>
-            <ul>
-              <li>
-                Observed a <strong>40% reduction</strong> in average queue waiting time.
-              </li>
-              <li>
-                Over <strong>70% of regular canteen users</strong> transitioned to the digital
-                platform within the first month.
-              </li>
-              <li>Canteen staff reported significantly fewer errors in order preparation.</li>
-            </ul>
-
-            <h2>Looking Ahead</h2>
-            <p>
-              Today, KAATY is more than just a food-ordering app; it is a testament to the power of
-              student-led innovation. With a validated pilot, a robust technology stack, and a clear
-              vision for the future, KAATY is poised to lead the digital transformation of
-              educational ecosystems nationwide, building the true "Smart Campus OS".
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+  return <StartupJourneyModal isOpen={isOpen} onClose={onClose} />
 }
 
 function ContactPage() {
