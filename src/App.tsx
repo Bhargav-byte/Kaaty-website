@@ -1790,9 +1790,9 @@ function TrustMarquee() {
           Trusted by growing food businesses & premier institutions
         </p>
       </Container>
-      <div className="marquee-wrap marquee-mask mt-8 overflow-hidden">
+      <div className="marquee-wrap marquee-mask mt-8 overflow-hidden py-3">
         <div
-          className="marquee-track gap-10 pr-10"
+          className="marquee-track items-center gap-10 pr-10 py-1"
           style={{ animationDuration: `${row.length * 3.8}s` }}
         >
           {row.map((l, i) => (
@@ -2041,7 +2041,7 @@ function IntegrationsSection() {
   ]
 
   return (
-    <section id="integrations" className="py-24 sm:py-28">
+    <section id="integrations" className="pt-20 pb-28 sm:pt-24 sm:pb-36">
       <Container>
         <SectionHead
           eyebrow="Integrations"
@@ -2053,16 +2053,16 @@ function IntegrationsSection() {
           sub="Sync your operations with India's leading payment gateways, hardware and delivery marketplaces."
         />
       </Container>
-      <div className="marquee-wrap marquee-mask mt-12 overflow-hidden">
+      <div className="marquee-wrap marquee-mask mt-10 sm:mt-12 overflow-hidden py-4 sm:py-5">
         <div
-          className="marquee-track gap-4 pr-4"
+          className="marquee-track items-center gap-4 pr-4 py-2"
           style={{ animationDuration: `${row.length * 2.5}s` }}
         >
           {row.map((it, i) => (
             <a
               key={i}
               href={`/integrations/${it.slug}`}
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-navy-100 bg-white px-5 py-3 shadow-soft transition-all duration-200 hover:border-kaaty-200 hover:shadow-lift"
+              className="flex shrink-0 items-center gap-2.5 rounded-full border border-navy-100 bg-white px-5 py-3 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-kaaty-200 hover:shadow-lift"
             >
               {'image' in it && it.image ? (
                 <span
@@ -2091,11 +2091,11 @@ function IntegrationsSection() {
         </div>
       </div>
       <Container>
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+        <div className="mt-14 sm:mt-16 grid gap-5 sm:grid-cols-3">
           {INTEGRATION_GROUPS.map((g) => (
             <div
               key={g.label}
-              className="rounded-2xl border border-navy-100 bg-white p-6 shadow-soft"
+              className="rounded-2xl border border-navy-100 bg-white p-6 sm:p-7 shadow-soft transition-all duration-200 hover:border-kaaty-200 hover:shadow-lift h-full flex flex-col justify-between"
             >
               <div className="flex items-center gap-2.5">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
@@ -2103,7 +2103,7 @@ function IntegrationsSection() {
                 </span>
                 <h3 className="font-display text-[16px] font-bold text-navy">{g.label}</h3>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {g.items.map((s) => (
                   <a
                     key={s}
