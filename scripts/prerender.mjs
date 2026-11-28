@@ -38,15 +38,15 @@ const ROUTE_CONTENT = {
     cta: 'Submit Demo Request',
   },
   '/about': {
-    heading: 'Built for physical spaces. Engineered for speed.',
+    heading: 'The Story Behind KAATY',
     subheading:
-      'Kaaty (by Benvora Groups Pvt. Ltd.) is a digital ordering and operations platform simplifying campus dining, food courts, and high-volume physical spaces.',
+      'Discover the story behind KAATY by Benvora Groups Pvt. Ltd. Founded by Bhargav Pachikolla and Nishanth Mariyada, KAATY powers digital ordering, POS, KDS, and token displays for college canteens, food courts, and restaurants.',
     cta: 'Meet the Founders',
   },
   '/about-us': {
-    heading: 'Built for physical spaces. Engineered for speed.',
+    heading: 'The Story Behind KAATY',
     subheading:
-      'Kaaty (by Benvora Groups Pvt. Ltd.) is a digital ordering and operations platform simplifying campus dining, food courts, and high-volume physical spaces.',
+      'Discover the story behind KAATY by Benvora Groups Pvt. Ltd. Founded by Bhargav Pachikolla and Nishanth Mariyada, KAATY powers digital ordering, POS, KDS, and token displays for college canteens, food courts, and restaurants.',
     cta: 'Meet the Founders',
   },
   '/resources': {
@@ -175,10 +175,63 @@ for (const [route, meta] of Object.entries(ROUTE_METADATA)) {
     `<link rel="canonical" href="${meta.canonical}" />`,
   )
 
+  // Inject robots & keywords if present
+  if (meta.robots) {
+    if (html.includes('<meta name="robots"')) {
+      html = html.replace(
+        /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/?>/,
+        `<meta name="robots" content="${meta.robots}" />`,
+      )
+    } else {
+      html = html.replace('</head>', `  <meta name="robots" content="${meta.robots}" />\n</head>`)
+    }
+  }
+
+  if (meta.keywords) {
+    if (html.includes('<meta name="keywords"')) {
+      html = html.replace(
+        /<meta\s+name="keywords"\s+content="[\s\S]*?"\s*\/?>/,
+        `<meta name="keywords" content="${meta.keywords}" />`,
+      )
+    } else {
+      html = html.replace(
+        '</head>',
+        `  <meta name="keywords" content="${meta.keywords}" />\n</head>`,
+      )
+    }
+  }
+
   // 4. Update Open Graph tags
   const ogTitle = meta.ogTitle || meta.title
   const ogDesc = meta.ogDescription || meta.description
   const ogImg = meta.ogImage || 'https://www.kaaty.co.in/logo.jpg'
+  const ogUrl = meta.ogUrl || meta.canonical
+  const ogType = meta.ogType || 'website'
+  const ogSiteName = meta.ogSiteName || 'KAATY'
+
+  if (html.includes('<meta property="og:type"')) {
+    html = html.replace(
+      /<meta\s+property="og:type"\s+content="[\s\S]*?"\s*\/?>/,
+      `<meta property="og:type" content="${ogType}" />`,
+    )
+  } else {
+    html = html.replace(
+      '</head>',
+      `  <meta property="og:type" content="${ogType}" />\n</head>`,
+    )
+  }
+
+  if (html.includes('<meta property="og:site_name"')) {
+    html = html.replace(
+      /<meta\s+property="og:site_name"\s+content="[\s\S]*?"\s*\/?>/,
+      `<meta property="og:site_name" content="${ogSiteName}" />`,
+    )
+  } else {
+    html = html.replace(
+      '</head>',
+      `  <meta property="og:site_name" content="${ogSiteName}" />\n</head>`,
+    )
+  }
 
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/?>/,
@@ -186,7 +239,7 @@ for (const [route, meta] of Object.entries(ROUTE_METADATA)) {
   )
   html = html.replace(
     /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/,
-    `<meta property="og:url" content="${meta.canonical}" />`,
+    `<meta property="og:url" content="${ogUrl}" />`,
   )
   html = html.replace(
     /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/?>/,
@@ -198,17 +251,34 @@ for (const [route, meta] of Object.entries(ROUTE_METADATA)) {
   )
 
   // 5. Update Twitter Card tags
+  const twitterCard = meta.twitterCard || 'summary_large_image'
+  const twitterTitle = meta.twitterTitle || ogTitle
+  const twitterDesc = meta.twitterDescription || ogDesc
+  const twitterImg = meta.twitterImage || ogImg
+
+  if (html.includes('<meta name="twitter:card"')) {
+    html = html.replace(
+      /<meta\s+name="twitter:card"\s+content="[\s\S]*?"\s*\/?>/,
+      `<meta name="twitter:card" content="${twitterCard}" />`,
+    )
+  } else {
+    html = html.replace(
+      '</head>',
+      `  <meta name="twitter:card" content="${twitterCard}" />\n</head>`,
+    )
+  }
+
   html = html.replace(
     /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/?>/,
-    `<meta name="twitter:title" content="${ogTitle}" />`,
+    `<meta name="twitter:title" content="${twitterTitle}" />`,
   )
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/?>/,
-    `<meta name="twitter:description" content="${ogDesc}" />`,
+    `<meta name="twitter:description" content="${twitterDesc}" />`,
   )
   html = html.replace(
     /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/?>/,
-    `<meta name="twitter:image" content="${ogImg}" />`,
+    `<meta name="twitter:image" content="${twitterImg}" />`,
   )
 
   // 6. Inject JSON-LD Schema

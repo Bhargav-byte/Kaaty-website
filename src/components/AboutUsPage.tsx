@@ -41,7 +41,7 @@ function LinkedInButton({ href, name }: { href: string; name: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${name}'s LinkedIn Profile`}
+      aria-label={`${name} on LinkedIn`}
       className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0A66C2] text-white shadow-sm transition-all duration-200 hover:scale-110 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0A66C2] focus:ring-offset-2"
     >
       <svg
@@ -58,6 +58,10 @@ function LinkedInButton({ href, name }: { href: string; name: string }) {
 
 function PortraitCard({ founder, className = '' }: { founder: Founder; className?: string }) {
   const [imageError, setImageError] = React.useState(false)
+  const descriptiveAlt =
+    founder.name === 'Bhargav Pachikolla'
+      ? 'Bhargav Pachikolla, Co-Founder and Managing Director of KAATY and Benvora Groups Pvt. Ltd.'
+      : 'Nishanth Mariyada, Co-Founder and Director of KAATY and Benvora Groups Pvt. Ltd.'
 
   return (
     <div
@@ -67,7 +71,7 @@ function PortraitCard({ founder, className = '' }: { founder: Founder; className
         {!imageError ? (
           <img
             src={founder.image}
-            alt={founder.name}
+            alt={descriptiveAlt}
             onError={() => setImageError(true)}
             className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
             loading="lazy"
@@ -103,18 +107,20 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
   const [bhargav, nishanth] = FOUNDERS
 
   return (
-    <div className="bg-[#FFFFFF] text-navy">
-      {/* ── 1. Hero Section (Compact & Editorial) ── */}
+    <main className="bg-[#FFFFFF] text-navy">
+      {/* ── 1. Hero Section (Single H1 & Semantic Layout) ── */}
       <section className="relative overflow-hidden pt-[136px] pb-16 sm:pt-[152px] sm:pb-20 border-b border-navy-100 bg-gradient-to-b from-navy-50/40 via-white to-white">
         <div className="pointer-events-none absolute inset-0 grid-bg grid-bg-fade opacity-70" />
         <Container className="relative text-center">
           <Eyebrow className="mx-auto">ABOUT KAATY</Eyebrow>
           <h1 className="mx-auto mt-5 max-w-4xl font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.08] tracking-[-.03em] text-navy">
-            Built for physical spaces. <span className="gradient-text">Engineered for speed.</span>
+            The Story Behind <span className="gradient-text">KAATY</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-navy-600">
-            Kaaty (by Benvora Groups Pvt. Ltd.) is a digital ordering and operations platform
-            simplifying campus dining, food courts, and high-volume physical spaces.
+          <p className="mx-auto mt-5 max-w-3xl text-[clamp(1.05rem,1.4vw,1.2rem)] leading-relaxed text-navy-600">
+            Built for physical spaces. Engineered for speed. KAATY (by Benvora Groups Pvt. Ltd., a
+            Hyderabad food-tech startup) is a campus canteen ordering app and physical EPOS
+            ecosystem founded by Bhargav Pachikolla and Nishanth Mariyada, powering college canteen
+            POS operations, food courts, and high-volume dining spaces.
           </p>
         </Container>
       </section>
@@ -135,7 +141,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
 
           <div className="mt-16 sm:mt-24 space-y-24 sm:space-y-32">
             {/* Row 1: Bhargav Pachikolla (Image Left, Content Right) */}
-            <div className="reveal flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16 xl:gap-20">
+            <article className="reveal flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16 xl:gap-20">
               <div className="w-full lg:w-5/12 flex justify-center">
                 <PortraitCard founder={bhargav} />
               </div>
@@ -163,10 +169,10 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
                   </p>
                 </div>
               </div>
-            </div>
+            </article>
 
             {/* Row 2: Nishanth Mariyada (Content Left, Image Right) */}
-            <div className="reveal flex flex-col items-center gap-10 lg:flex-row-reverse lg:items-center lg:gap-16 xl:gap-20">
+            <article className="reveal flex flex-col items-center gap-10 lg:flex-row-reverse lg:items-center lg:gap-16 xl:gap-20">
               <div className="w-full lg:w-5/12 flex justify-center">
                 <PortraitCard founder={nishanth} />
               </div>
@@ -194,7 +200,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
                   </p>
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </Container>
       </section>
@@ -206,22 +212,23 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
             <div className="reveal">
               <Eyebrow>OUR STORY</Eyebrow>
               <h2 className="mt-5 font-display text-[clamp(1.9rem,3.8vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-.025em] text-navy">
-                Built From Real <span className="gradient-text">Campus Problems</span>
+                Our <span className="gradient-text">Journey</span>
               </h2>
               <div className="mt-6 space-y-4 text-[15.5px] leading-relaxed text-navy-600">
                 <p>
-                  Kaaty started inside high-volume college campuses to solve real operational
+                  KAATY started inside high-volume college campuses to solve real operational
                   stress: fake payment screenshots, long queues, and communication bottlenecks
-                  between the front counter and the kitchen.
+                  between the front billing counter and the kitchen.
                 </p>
                 <p>
-                  By engineering a real-time connected platform from day one, we completely
-                  eliminated waiting times and plugged revenue leakage points.
+                  By engineering a real-time connected EPOS platform with integrated Kitchen Display
+                  Systems (KDS) and live digital token boards, we eliminated waiting times and
+                  plugged revenue leakage points.
                 </p>
                 <p>
-                  Today, that same robust engine powers restaurants, cafes, multi-vendor food
-                  courts, hotels, and educational institutions across the region — through a single,
-                  complete food-tech ecosystem.
+                  Today, that same robust engine powers college canteens, food court EPOS networks,
+                  cafes, and busy quick-service restaurants across Hyderabad and India — all through
+                  a single, unified technology ecosystem.
                 </p>
               </div>
 
@@ -287,7 +294,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
             eyebrow="OUR PRINCIPLES"
             title={
               <>
-                Engineered for <span className="gradient-text">reliability</span>
+                One Ecosystem. <span className="gradient-text">Every Counter.</span>
               </>
             }
             sub="Four foundational principles guiding every product, integration, and architecture decision we make."
@@ -295,7 +302,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
 
           <div className="reveal mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v) => (
-              <div
+              <article
                 key={v.title}
                 className="group rounded-2xl border border-navy-100 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-kaaty-200 hover:shadow-lift"
               >
@@ -304,7 +311,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
                 </span>
                 <h3 className="mt-5 font-display text-[17.5px] font-bold text-navy">{v.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-navy-500">{v.desc}</p>
-              </div>
+              </article>
             ))}
           </div>
         </Container>
@@ -337,7 +344,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
         isOpen={internalJourneyOpen}
         onClose={() => setInternalJourneyOpen(false)}
       />
-    </div>
+    </main>
   )
 }
 

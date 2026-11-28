@@ -2,9 +2,18 @@ export type PageMetadata = {
   title: string
   description: string
   canonical: string
+  robots?: string
+  keywords?: string
+  ogType?: string
+  ogSiteName?: string
   ogTitle?: string
   ogDescription?: string
   ogImage?: string
+  ogUrl?: string
+  twitterCard?: string
+  twitterTitle?: string
+  twitterDescription?: string
+  twitterImage?: string
 }
 
 const BASE_URL = 'https://www.kaaty.co.in'
@@ -41,24 +50,46 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/about': {
-    title: 'About Us | KAATY — Built for Physical Spaces',
+    title: 'About Us | KAATY — Campus Food Ordering & EPOS Ecosystem',
     description:
-      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), the food-tech platform engineered for speed in high-volume physical spaces.',
-    canonical: `${BASE_URL}/about`,
-    ogTitle: 'About Us | KAATY — Built for Physical Spaces',
+      'Discover the story behind KAATY by Benvora Groups Pvt. Ltd. Founded by Bhargav Pachikolla and Nishanth Mariyada, KAATY powers digital ordering, POS, KDS, and token displays for college canteens, food courts, and restaurants.',
+    canonical: 'https://kaaty.co.in/about-us',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    keywords:
+      'KAATY, KAATY POS, campus canteen ordering app, college canteen POS India, food court EPOS, kitchen display system KDS, digital token board, Benvora Groups Pvt Ltd, Bhargav Pachikolla, Nishanth Mariyada, Hyderabad food-tech startup',
+    ogType: 'website',
+    ogSiteName: 'KAATY',
+    ogTitle: 'About Us | KAATY — Built for Physical Spaces. Engineered for Speed.',
     ogDescription:
-      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), simplifying campus dining, food courts, and physical food operations.',
-    ogImage: DEFAULT_OG_IMAGE,
+      'From a 40-minute college canteen queue to a complete SaaS EPOS ecosystem. Meet the founders and the story behind KAATY.',
+    ogUrl: 'https://kaaty.co.in/about-us',
+    ogImage: 'https://kaaty.co.in/images/og-about.jpg',
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'About Us | KAATY — Built for Physical Spaces. Engineered for Speed.',
+    twitterDescription:
+      'From a 40-minute college canteen queue to a complete SaaS EPOS ecosystem. Meet the founders and the story behind KAATY.',
+    twitterImage: 'https://kaaty.co.in/images/og-about.jpg',
   },
   '/about-us': {
-    title: 'About Us | KAATY — Built for Physical Spaces',
+    title: 'About Us | KAATY — Campus Food Ordering & EPOS Ecosystem',
     description:
-      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), the food-tech platform engineered for speed in high-volume physical spaces.',
-    canonical: `${BASE_URL}/about`,
-    ogTitle: 'About Us | KAATY — Built for Physical Spaces',
+      'Discover the story behind KAATY by Benvora Groups Pvt. Ltd. Founded by Bhargav Pachikolla and Nishanth Mariyada, KAATY powers digital ordering, POS, KDS, and token displays for college canteens, food courts, and restaurants.',
+    canonical: 'https://kaaty.co.in/about-us',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    keywords:
+      'KAATY, KAATY POS, campus canteen ordering app, college canteen POS India, food court EPOS, kitchen display system KDS, digital token board, Benvora Groups Pvt Ltd, Bhargav Pachikolla, Nishanth Mariyada, Hyderabad food-tech startup',
+    ogType: 'website',
+    ogSiteName: 'KAATY',
+    ogTitle: 'About Us | KAATY — Built for Physical Spaces. Engineered for Speed.',
     ogDescription:
-      'Meet the founders and team behind Kaaty (Benvora Groups Pvt. Ltd.), simplifying campus dining, food courts, and physical food operations.',
-    ogImage: DEFAULT_OG_IMAGE,
+      'From a 40-minute college canteen queue to a complete SaaS EPOS ecosystem. Meet the founders and the story behind KAATY.',
+    ogUrl: 'https://kaaty.co.in/about-us',
+    ogImage: 'https://kaaty.co.in/images/og-about.jpg',
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'About Us | KAATY — Built for Physical Spaces. Engineered for Speed.',
+    twitterDescription:
+      'From a 40-minute college canteen queue to a complete SaaS EPOS ecosystem. Meet the founders and the story behind KAATY.',
+    twitterImage: 'https://kaaty.co.in/images/og-about.jpg',
   },
   '/resources': {
     title: 'Resources & Case Studies — Kaaty Food-Tech',
@@ -262,6 +293,101 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
 }
 
 export function generateJsonLd(cleanPath: string): object[] {
+  if (cleanPath === '/about-us' || cleanPath === '/about') {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AboutPage',
+            '@id': 'https://kaaty.co.in/about-us#webpage',
+            url: 'https://kaaty.co.in/about-us',
+            name: 'About Us | KAATY — Campus Food Ordering & EPOS Ecosystem',
+            description:
+              'Discover the story behind KAATY by Benvora Groups Pvt. Ltd. Founded by Bhargav Pachikolla and Nishanth Mariyada, KAATY powers digital ordering, POS, KDS, and token displays for college canteens, food courts, and restaurants.',
+            mainEntity: {
+              '@id': 'https://kaaty.co.in/#organization',
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': 'https://kaaty.co.in/about-us#breadcrumb',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://kaaty.co.in',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'About Us',
+                item: 'https://kaaty.co.in/about-us',
+              },
+            ],
+          },
+          {
+            '@type': 'Organization',
+            '@id': 'https://kaaty.co.in/#organization',
+            name: 'KAATY',
+            alternateName: 'KAATY by Benvora Groups Pvt. Ltd.',
+            url: 'https://kaaty.co.in',
+            logo: 'https://kaaty.co.in/logo.png',
+            foundingDate: '2025-04-24',
+            parentOrganization: {
+              '@type': 'Organization',
+              name: 'Benvora Groups Pvt. Ltd.',
+              url: 'https://benvora.co.in',
+            },
+            areaServed: 'India',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Hyderabad',
+              addressRegion: 'Telangana',
+              addressCountry: 'IN',
+            },
+            founder: [
+              {
+                '@id': 'https://kaaty.co.in/about-us#bhargav-pachikolla',
+              },
+              {
+                '@id': 'https://kaaty.co.in/about-us#nishanth-mariyada',
+              },
+            ],
+          },
+          {
+            '@type': 'Person',
+            '@id': 'https://kaaty.co.in/about-us#bhargav-pachikolla',
+            name: 'Bhargav Pachikolla',
+            jobTitle: 'Co-Founder & Managing Director',
+            worksFor: {
+              '@type': 'Organization',
+              name: 'KAATY / Benvora Groups Pvt. Ltd.',
+            },
+            sameAs: [
+              'https://www.linkedin.com/in/bhargav-pachikolla-20bb68330/',
+              'https://bhargavpachikolla.in',
+            ],
+            image: 'https://kaaty.co.in/images/founders/bhargav.jpg',
+          },
+          {
+            '@type': 'Person',
+            '@id': 'https://kaaty.co.in/about-us#nishanth-mariyada',
+            name: 'Nishanth Mariyada',
+            jobTitle: 'Co-Founder & Director',
+            worksFor: {
+              '@type': 'Organization',
+              name: 'KAATY / Benvora Groups Pvt. Ltd.',
+            },
+            sameAs: ['https://www.linkedin.com/in/nishanthmariyada/'],
+            image: 'https://kaaty.co.in/images/founders/nishanth.jpg',
+          },
+        ],
+      },
+    ]
+  }
+
   const schemas: object[] = [
     {
       '@context': 'https://schema.org',
@@ -349,20 +475,34 @@ export function updatePageMetadata(path: string): void {
   }
   canonicalTag.setAttribute('href', meta.canonical)
 
+  // Robots
+  if (meta.robots) {
+    setMetaName('robots', meta.robots)
+  }
+
+  // Keywords
+  if (meta.keywords) {
+    setMetaName('keywords', meta.keywords)
+  }
+
   // Open Graph
   const ogTitle = meta.ogTitle || meta.title
   const ogDesc = meta.ogDescription || meta.description
   const ogImg = meta.ogImage || DEFAULT_OG_IMAGE
+  const ogUrl = meta.ogUrl || meta.canonical
 
+  setMetaProperty('og:type', meta.ogType || 'website')
+  setMetaProperty('og:site_name', meta.ogSiteName || 'KAATY')
   setMetaProperty('og:title', ogTitle)
   setMetaProperty('og:description', ogDesc)
-  setMetaProperty('og:url', meta.canonical)
+  setMetaProperty('og:url', ogUrl)
   setMetaProperty('og:image', ogImg)
 
   // Twitter
-  setMetaName('twitter:title', ogTitle)
-  setMetaName('twitter:description', ogDesc)
-  setMetaName('twitter:image', ogImg)
+  setMetaName('twitter:card', meta.twitterCard || 'summary_large_image')
+  setMetaName('twitter:title', meta.twitterTitle || ogTitle)
+  setMetaName('twitter:description', meta.twitterDescription || ogDesc)
+  setMetaName('twitter:image', meta.twitterImage || ogImg)
 
   // JSON-LD structured data
   try {
