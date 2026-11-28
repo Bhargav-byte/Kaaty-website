@@ -21,14 +21,22 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/logo.jpg`
 
 export const ROUTE_METADATA: Record<string, PageMetadata> = {
   '/': {
-    title: 'Kaaty — One Platform. Every Food Business.',
+    title: 'KAATY — Canteen, Restaurant POS & White-Label Ordering Software',
     description:
-      'Kaaty is the all-in-one food-tech platform for POS billing, kitchen operations, QR ordering, kiosks, and analytics. Built for restaurants, cloud kitchens, and food courts.',
-    canonical: `${BASE_URL}/`,
-    ogTitle: 'Kaaty — One Platform. Every Food Business.',
+      'End-to-end POS billing, QR ordering, KDS, token displays & custom white-label apps for college canteens, restaurants, hotels, and food courts across India.',
+    canonical: 'https://kaaty.co.in/',
+    ogType: 'website',
+    ogSiteName: 'KAATY',
+    ogTitle: 'KAATY — Canteen, Restaurant POS & White-Label Ordering Software',
     ogDescription:
-      'The all-in-one food-tech platform for POS billing, kitchen operations, QR ordering, kiosks, and analytics.',
+      'End-to-end POS billing, QR ordering, KDS, token displays & custom white-label apps for college canteens, restaurants, hotels, and food courts across India.',
+    ogUrl: 'https://kaaty.co.in/',
     ogImage: DEFAULT_OG_IMAGE,
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'KAATY — Canteen, Restaurant POS & White-Label Ordering Software',
+    twitterDescription:
+      'End-to-end POS billing, QR ordering, KDS, token displays & custom white-label apps for college canteens, restaurants, hotels, and food courts across India.',
+    twitterImage: DEFAULT_OG_IMAGE,
   },
   '/pricing': {
     title: 'Kaaty Pricing — Transparent Plans for Every Food Business',
@@ -233,6 +241,27 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
     canonical: `${BASE_URL}/solutions/ice-cream-parlours`,
     ogImage: DEFAULT_OG_IMAGE,
   },
+  '/solutions/white-label': {
+    title: 'White-Label Restaurant, Hotel & Canteen Software | KAATY',
+    description:
+      "Build your own branded ordering app, POS, KDS, and token display with KAATY's white-label food-tech platform. End-to-end custom software for restaurants, hotels, and canteens.",
+    canonical: 'https://kaaty.co.in/solutions/white-label',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+    keywords:
+      'white-label restaurant software, custom canteen ordering app, white-label food ordering app India, restaurant POS white label, custom hotel dining POS, multi-outlet food software, KAATY white label',
+    ogType: 'website',
+    ogSiteName: 'KAATY',
+    ogTitle: 'White-Label Restaurant, Hotel & Canteen Software | KAATY',
+    ogDescription:
+      "Build your own branded ordering app, POS, KDS, and token display with KAATY's white-label food-tech platform. End-to-end custom software for restaurants, hotels, and canteens.",
+    ogUrl: 'https://kaaty.co.in/solutions/white-label',
+    ogImage: DEFAULT_OG_IMAGE,
+    twitterCard: 'summary_large_image',
+    twitterTitle: 'White-Label Restaurant, Hotel & Canteen Software | KAATY',
+    twitterDescription:
+      "Build your own branded ordering app, POS, KDS, and token display with KAATY's white-label food-tech platform. End-to-end custom software for restaurants, hotels, and canteens.",
+    twitterImage: DEFAULT_OG_IMAGE,
+  },
   // Integrations
   '/integrations/easebuzz': {
     title: 'Easebuzz Integration — Payment Gateway for Kaaty',
@@ -382,6 +411,69 @@ export function generateJsonLd(cleanPath: string): object[] {
             },
             sameAs: ['https://www.linkedin.com/in/nishanthmariyada/'],
             image: 'https://kaaty.co.in/images/founders/nishanth.jpg',
+          },
+        ],
+      },
+    ]
+  }
+
+  if (cleanPath === '/solutions/white-label') {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'SoftwareApplication',
+            '@id': 'https://kaaty.co.in/solutions/white-label#software',
+            name: 'KAATY White-Label & Custom Food-Tech Platform',
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web, Android, iOS',
+            description:
+              "Build your own branded ordering app, POS, KDS, and token display with KAATY's white-label food-tech platform. End-to-end custom software for restaurants, hotels, and canteens.",
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+              areaServed: {
+                '@type': 'Country',
+                name: 'India',
+              },
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'KAATY',
+              url: 'https://kaaty.co.in',
+              logo: 'https://kaaty.co.in/logo.png',
+              parentOrganization: {
+                '@type': 'Organization',
+                name: 'Benvora Groups Pvt. Ltd.',
+                url: 'https://benvora.co.in',
+              },
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': 'https://kaaty.co.in/solutions/white-label#breadcrumb',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Home',
+                item: 'https://kaaty.co.in',
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Solutions',
+                item: 'https://kaaty.co.in/solutions',
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: 'White-Label & Custom Solutions',
+                item: 'https://kaaty.co.in/solutions/white-label',
+              },
+            ],
           },
         ],
       },

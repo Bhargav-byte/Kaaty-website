@@ -109,6 +109,12 @@ const ROUTE_CONTENT = {
       'Visual scoop and topping modifier builder, live tub stockout toggles, and self-service dessert kiosks for peak evening rushes.',
     cta: 'Book Parlour Demo',
   },
+  '/solutions/white-label': {
+    heading: 'Your Brand. Powered by KAATY’s End-to-End Engine.',
+    subheading:
+      'Launch your own branded mobile ordering app, QR menu, POS billing, KDS, and digital token system—tailored for restaurants, hotels, resorts, and multi-outlet food chains.',
+    cta: 'Book a Custom Demo',
+  },
   '/products/pos': {
     heading: 'Kaaty POS — Lightning-Fast Billing Engine for Peak Hours',
     subheading:

@@ -16,6 +16,7 @@ import { KaatyQrOrderingPage } from './components/KaatyQrOrderingPage'
 import { KaatyBusinessAppPage } from './components/KaatyBusinessAppPage'
 import { AboutUsPage } from './components/AboutUsPage'
 import { StartupJourneyModal } from './components/StartupJourneyModal'
+import { WhiteLabelPage } from './components/WhiteLabelPage'
 import { ProductIndustriesSection } from './components/ProductIndustriesSection'
 import { IndustrySolutionCard } from './components/IndustrySolutionCard'
 import { INDUSTRY_SOLUTIONS } from './data/industrySolutions'
@@ -1114,6 +1115,38 @@ function SolutionsMenu() {
           <span className="text-[14px] font-medium text-navy-800">{s.name}</span>
         </a>
       ))}
+
+      {/* Highlighted Custom & White-Label Feature Card */}
+      <a
+        href="/solutions/white-label"
+        className="group col-span-2 my-1.5 flex items-center justify-between rounded-xl border border-kaaty-200/90 bg-orange-50/70 p-3 transition-all duration-200 hover:border-kaaty-400 hover:bg-orange-50 hover:shadow-xs"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-kaaty-500 text-white shadow-xs ring-1 ring-kaaty-400/50">
+            <Icon name="palette" size={17} />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-[13.5px] font-bold text-navy transition-colors group-hover:text-kaaty-700">
+                Custom & White-Label Outlets
+              </span>
+              <span className="rounded-full bg-kaaty-500 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+                ENTERPRISE
+              </span>
+            </div>
+            <p className="mt-0.5 text-[12px] leading-tight text-navy-600 truncate">
+              Your brand, your app, your counter — end-to-end custom software for hotels, chains &
+              campuses.
+            </p>
+          </div>
+        </div>
+        <Icon
+          name="chevron-right"
+          size={16}
+          className="ml-2 shrink-0 text-kaaty-500 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
+      </a>
+
       <a
         href="/solutions"
         className="col-span-2 mt-1 flex items-center justify-between border-t border-navy-100/80 px-3 pt-3 pb-1 text-[13px] font-semibold text-kaaty-600 hover:text-kaaty-700 transition-colors"
@@ -1167,7 +1200,7 @@ function ResourcesMenu() {
 type MenuConfig = { width: string; render: () => React.ReactElement }
 const MENUS: Record<string, MenuConfig> = {
   Products: { width: 'w-[600px]', render: ProductsMenu },
-  Solutions: { width: 'w-[520px]', render: SolutionsMenu },
+  Solutions: { width: 'w-[540px]', render: SolutionsMenu },
   Integrations: { width: 'w-[600px]', render: IntegrationsMenu },
   Resources: { width: 'w-[360px]', render: ResourcesMenu },
 }
@@ -1386,6 +1419,35 @@ function Navbar() {
                               {s.name}
                             </a>
                           ))}
+                          <a
+                            href="/solutions/white-label"
+                            onClick={() => setMobile(false)}
+                            className="mt-2 flex items-center justify-between rounded-xl border border-kaaty-200 bg-orange-50/80 p-2.5 text-left"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-kaaty-500 text-white">
+                                <Icon name="palette" size={15} />
+                              </span>
+                              <div>
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-[13px] font-bold text-navy">
+                                    Custom & White-Label
+                                  </span>
+                                  <span className="rounded bg-kaaty-500 px-1.5 py-0.2 text-[9px] font-extrabold uppercase text-white">
+                                    ENTERPRISE
+                                  </span>
+                                </div>
+                                <p className="text-[11.5px] text-navy-500">
+                                  Your brand, your app, your counter
+                                </p>
+                              </div>
+                            </div>
+                            <Icon
+                              name="chevron-right"
+                              size={15}
+                              className="text-kaaty-500 shrink-0"
+                            />
+                          </a>
                           <a
                             href="/solutions"
                             onClick={() => setMobile(false)}
@@ -4155,6 +4217,10 @@ function renderRoute(pathname: string) {
     if (!seg[1]) {
       trackEvent('solution_page_view', { solution_slug: 'all' })
       return <SolutionsHubPage />
+    }
+    if (seg[1] === 'white-label') {
+      trackEvent('solution_page_view', { solution_slug: 'white-label' })
+      return <WhiteLabelPage />
     }
     if (INDUSTRY_SOLUTIONS[seg[1]] || SOLUTIONS[seg[1] as keyof typeof SOLUTIONS]) {
       trackEvent('solution_page_view', { solution_slug: seg[1] })
