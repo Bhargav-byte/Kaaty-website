@@ -5,9 +5,12 @@ export default async function handler(req: any, res?: any) {
       return res.status(405).json({ error: 'Method not allowed' })
     }
 
-    const sharedSecret =
-      process.env.WORKER_SHARED_SECRET ||
-      '2f918161834eda46a40a9fa851ceb11f0441f7be675cea0cd84ace644c79b2cc'
+    const sharedSecret = process.env.WORKER_SHARED_SECRET
+    if (!sharedSecret) {
+      return res
+        .status(503)
+        .json({ error: 'Server misconfiguration: WORKER_SHARED_SECRET is not set' })
+    }
     const convexSiteUrl =
       process.env.VITE_CONVEX_SITE_URL || 'https://savory-crab-961.convex.site'
 
@@ -44,9 +47,13 @@ export default async function handler(req: any, res?: any) {
     })
   }
 
-  const sharedSecret =
-    process.env.WORKER_SHARED_SECRET ||
-    '2f918161834eda46a40a9fa851ceb11f0441f7be675cea0cd84ace644c79b2cc'
+  const sharedSecret = process.env.WORKER_SHARED_SECRET
+  if (!sharedSecret) {
+    return new Response(
+      JSON.stringify({ error: 'Server misconfiguration: WORKER_SHARED_SECRET is not set' }),
+      { status: 503, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
   const convexSiteUrl =
     process.env.VITE_CONVEX_SITE_URL || 'https://savory-crab-961.convex.site'
 
