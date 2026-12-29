@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.kaaty.co.in/sitemap.xml
+Sitemap: https://kaaty.co.in/sitemap.xml

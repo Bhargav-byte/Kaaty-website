@@ -14,6 +14,18 @@ import { KaatyTokenBoardPage } from './components/KaatyTokenBoardPage'
 import { KaatyMobileAppPage } from './components/KaatyMobileAppPage'
 import { KaatyQrOrderingPage } from './components/KaatyQrOrderingPage'
 import { KaatyBusinessAppPage } from './components/KaatyBusinessAppPage'
+import { AboutUsPage } from './components/AboutUsPage'
+import { StartupJourneyModal } from './components/StartupJourneyModal'
+import { WhiteLabelPage } from './components/WhiteLabelPage'
+import { EnterpriseIntegrationPage } from './components/EnterpriseIntegrationPage'
+import { PricingPage } from './components/PricingPage'
+import { EnterprisePage } from './components/EnterprisePage'
+import {
+  formatINR,
+  formatPricingSummaryForMessage,
+  parsePricingEnquiryParams,
+} from './data/pricing'
+import { ENTERPRISE_INTEGRATIONS } from './data/integrationsData'
 import { ProductIndustriesSection } from './components/ProductIndustriesSection'
 import { IndustrySolutionCard } from './components/IndustrySolutionCard'
 import { INDUSTRY_SOLUTIONS } from './data/industrySolutions'
@@ -855,77 +867,116 @@ const INTEGRATION_PAGES = {
   easebuzz: {
     name: 'Easebuzz',
     icon: 'wallet',
-    category: 'Payments',
+    category: 'Payments & Settlements',
     dot: '#5B2EE0',
-    title: 'Collect payments seamlessly with Easebuzz',
+    title: 'Instant UPI, Split Settlements & Payouts with Easebuzz',
     sub: 'Accept UPI, cards and netbanking with instant settlement and automated reconciliation inside Kaaty.',
     what: [
-      'Real-time UPI confirmation at the counter — no fake screenshots.',
-      'Automated reconciliation against every order.',
-      'Instant settlement visibility in your dashboard.',
+      'Real-time UPI confirmation at the counter — zero fake screenshots.',
+      'Automated multi-vendor split settlements directly into bank accounts.',
+      'Instant settlement visibility and reconciliation in your dashboard.',
     ],
   },
   razorpay: {
     name: 'Razorpay',
     icon: 'credit-card',
-    category: 'Payments',
+    category: 'Payments & Settlements',
     dot: '#0C2451',
-    title: 'Power checkout with Razorpay',
-    sub: 'Offer every popular payment method and reconcile each transaction automatically against your Kaaty orders.',
+    title: 'Cards, NetBanking & UPI Checkout with Razorpay',
+    sub: 'Offer 100+ popular payment methods and reconcile each transaction automatically against your Kaaty orders.',
     what: [
       'UPI, cards, wallets and netbanking out of the box.',
-      'Payment links for pre-orders and deposits.',
-      'Auto-matched payouts and settlements.',
+      'Payment links for pre-orders, catering and deposits.',
+      'Auto-matched payouts and batch settlements.',
     ],
   },
   phonepe: {
     name: 'PhonePe',
     icon: 'smartphone',
-    category: 'Payments',
+    category: 'Payments & Settlements',
     dot: '#5F259F',
-    title: 'Accept PhonePe in a tap',
+    title: 'Zero-Friction UPI Intent & Soundbox with PhonePe',
     sub: 'Let customers pay with PhonePe UPI and see confirmations land in your ledger in real time.',
     what: [
-      'Instant UPI confirmation, fraud-proof.',
-      'QR and intent-based payment flows.',
-      'Reconciled automatically per order.',
+      'Instant UPI confirmation and audio soundbox sync.',
+      '1-tap app-to-app UPI intent checkout flows.',
+      'Reconciled automatically per order token.',
     ],
   },
   'pine-labs': {
     name: 'Pine Labs',
     icon: 'printer',
-    category: 'Hardware',
+    category: 'Smart Terminals & Displays',
     dot: '#0B7F5B',
-    title: 'Deep native Pine Labs integration',
-    sub: 'Run billing, card processing and receipts from a single Pine Labs smart Android terminal.',
+    title: 'PAX A910S All-in-One Payment + KOT Terminal',
+    sub: 'Run billing, card processing and receipts from a single Pine Labs smart Android handheld terminal.',
     what: [
-      'Look up mobile orders on the terminal.',
-      'Process cards and print receipts in one device.',
-      'No double entry between POS and terminal.',
+      'Look up orders and bill table-side on the terminal.',
+      'Swipe, tap cards, scan UPI and print receipts in one device.',
+      'Zero double-entry mistakes between POS and card EDC.',
     ],
   },
-  'thermal-printers': {
-    name: 'Thermal Printers',
-    icon: 'printer',
-    category: 'Hardware',
-    dot: '#475569',
-    title: 'Works with any thermal printer',
-    sub: 'Print itemised bills, KOTs and tokens on standard thermal and kitchen printers — wired or Bluetooth.',
+  'smart-token-boards': {
+    name: 'Smart Token Boards',
+    icon: 'tv',
+    category: 'Smart Terminals & Displays',
+    dot: '#0F172A',
+    title: 'Live Order Token Displays for Android TV',
+    sub: 'Broadcast Preparing vs. Ready order tokens live to any Android TV, Chromecast, or smart monitor with audio chimes.',
     what: [
-      'Auto-print KOTs to the right station.',
-      'Customisable bill and token layouts.',
-      'Bluetooth printing from mobile devices.',
+      'Plug-and-play app for any Android TV or Fire TV stick.',
+      'Audible bell chime and voice number announcements.',
+      'Eliminates counter crowd congestion and name shouting.',
+    ],
+  },
+  'self-order-kiosks': {
+    name: 'Self-Order Kiosks',
+    icon: 'scan-line',
+    category: 'Smart Terminals & Displays',
+    dot: '#FF6B00',
+    title: 'Interactive Touchscreen & Kiosk Hardware',
+    sub: 'Cut counter queues in half and boost order value by 22% with commercial touchscreen kiosks.',
+    what: [
+      'Visual touch menu with automatic addon upselling.',
+      'Integrated dynamic UPI QR and EDC card payments.',
+      'Tamper-proof kiosk lockdown mode for public self-ordering.',
+    ],
+  },
+  'whatsapp-automation': {
+    name: 'WhatsApp Automation',
+    icon: 'message-circle',
+    category: 'Automation & Channels',
+    dot: '#25D366',
+    title: 'Automated Order Alerts & Digital Bills on WhatsApp',
+    sub: 'Send instant order confirmations, food ready alerts, and paperless digital receipts directly via official WhatsApp Business API.',
+    what: [
+      '98% message open rate for instant pickup alerts.',
+      'Eco-friendly digital PDF receipts save thousands on paper.',
+      'One-click customer re-ordering and review collection.',
+    ],
+  },
+  'swiggy-zomato': {
+    name: 'Swiggy & Zomato',
+    icon: 'bike',
+    category: 'Automation & Channels',
+    dot: '#E23744',
+    title: 'Unified Swiggy & Zomato Aggregator Order Sync',
+    sub: 'Auto-accept delivery orders, route tickets directly to kitchen displays (KDS), and synchronize stockouts across both apps.',
+    what: [
+      'Single screen for dine-in, takeaway, Swiggy, and Zomato.',
+      '1-click live inventory stockout sync across portals.',
+      'Automated rider dispatch and commission reconciliation.',
     ],
   },
   swiggy: {
     name: 'Swiggy',
     icon: 'bike',
-    category: 'Marketplaces',
+    category: 'Automation & Channels',
     dot: '#FC8019',
-    title: 'Accept Swiggy orders on one screen',
+    title: 'Direct Swiggy Order Integration',
     sub: 'Pull Swiggy orders straight into Kaaty — accept, bill, KOT and mark ready without app-shuffling.',
     what: [
-      'One-click accept into your POS.',
+      'One-click or automated accept into your POS.',
       'Auto-generate KOTs for the kitchen.',
       'Mark items out of stock instantly.',
     ],
@@ -933,9 +984,9 @@ const INTEGRATION_PAGES = {
   zomato: {
     name: 'Zomato',
     icon: 'utensils',
-    category: 'Marketplaces',
+    category: 'Automation & Channels',
     dot: '#E23744',
-    title: 'Manage Zomato orders inside Kaaty',
+    title: 'Direct Zomato Order Integration',
     sub: 'Every Zomato order flows into the same screen as dine-in and QR — no missed tickets, ever.',
     what: [
       'Unified queue with all channels.',
@@ -946,21 +997,43 @@ const INTEGRATION_PAGES = {
   ondc: {
     name: 'ONDC',
     icon: 'network',
-    category: 'Marketplaces',
+    category: 'Automation & Channels',
     dot: '#1F8A5B',
-    title: 'Go live on ONDC with Kaaty',
-    sub: 'List your outlet on India open network for digital commerce and receive orders directly into Kaaty.',
+    title: 'Direct Open-Network Ordering on ONDC',
+    sub: 'List your outlet on India’s open network for digital commerce and receive orders directly with zero middleman commissions.',
     what: [
-      'Direct ONDC order ingestion.',
-      'Commission-light reach to new customers.',
-      'Same unified order workflow.',
+      'Direct ONDC order ingestion with low commission fees.',
+      'Presence across buyer apps like Paytm, Magicpin, and Ola.',
+      'Same unified kitchen workflow and open logistics sync.',
     ],
   },
+  'thermal-printers': {
+    name: 'Thermal Printers',
+    icon: 'printer',
+    category: 'Smart Terminals & Displays',
+    dot: '#475569',
+    title: 'Works with any thermal printer',
+    sub: 'Print itemised bills, KOTs and tokens on standard thermal printers.',
+    what: ['58mm and 80mm ESC/POS compatibility.'],
+  },
 }
+
 const INTEGRATION_GROUPS = [
-  { label: 'Payments', icon: 'credit-card', items: ['easebuzz', 'razorpay', 'phonepe'] },
-  { label: 'Hardware', icon: 'printer', items: ['pine-labs', 'thermal-printers'] },
-  { label: 'Marketplaces', icon: 'shopping-bag', items: ['swiggy', 'zomato', 'ondc'] },
+  {
+    label: 'Payments & Settlements',
+    icon: 'credit-card',
+    items: ['easebuzz', 'razorpay', 'phonepe'],
+  },
+  {
+    label: 'Smart Terminals & Displays',
+    icon: 'monitor',
+    items: ['pine-labs', 'smart-token-boards', 'self-order-kiosks'],
+  },
+  {
+    label: 'Automation & Channels',
+    icon: 'message-circle',
+    items: ['whatsapp-automation', 'swiggy-zomato', 'ondc'],
+  },
 ]
 
 /* ============================================================
@@ -1011,29 +1084,66 @@ const MENU_SOLUTIONS = [
 
 const MENU_INTEGRATIONS = [
   {
-    group: 'Payments',
+    group: 'Payments & Settlements',
     icon: 'credit-card',
     items: [
-      { name: 'Easebuzz', slug: 'easebuzz' },
-      { name: 'Razorpay', slug: 'razorpay' },
-      { name: 'PhonePe', slug: 'phonepe' },
+      {
+        name: 'Easebuzz',
+        slug: 'easebuzz',
+        desc: 'Instant UPI, split settlements & T+1 payouts',
+      },
+      {
+        name: 'Razorpay',
+        slug: 'razorpay',
+        desc: 'Cards, NetBanking & UPI checkouts',
+      },
+      {
+        name: 'PhonePe',
+        slug: 'phonepe',
+        desc: 'Zero-friction UPI Intent & instant alerts',
+      },
     ],
   },
   {
-    group: 'Hardware',
-    icon: 'printer',
+    group: 'Smart Terminals & Displays',
+    icon: 'cpu',
     items: [
-      { name: 'Pine Labs', slug: 'pine-labs' },
-      { name: 'Thermal Printers', slug: 'thermal-printers' },
+      {
+        name: 'Pine Labs',
+        slug: 'pine-labs',
+        desc: 'PAX A910S all-in-one payment & KOT terminal',
+      },
+      {
+        name: 'Smart Token Boards',
+        slug: 'smart-token-boards',
+        desc: 'Android TV & Google Cast live order displays',
+      },
+      {
+        name: 'Self-Order Kiosks',
+        slug: 'self-order-kiosks',
+        desc: 'Touchscreen ordering & counter line-busting',
+      },
     ],
   },
   {
-    group: 'Marketplaces',
-    icon: 'shopping-bag',
+    group: 'Automation & Channels',
+    icon: 'zap',
     items: [
-      { name: 'Swiggy', slug: 'swiggy' },
-      { name: 'Zomato', slug: 'zomato' },
-      { name: 'ONDC', slug: 'ondc' },
+      {
+        name: 'WhatsApp Automation',
+        slug: 'whatsapp-automation',
+        desc: 'Order alerts & digital receipts on WhatsApp',
+      },
+      {
+        name: 'Swiggy & Zomato',
+        slug: 'swiggy-zomato',
+        desc: 'Unified food aggregator menu & order sync',
+      },
+      {
+        name: 'ONDC Network',
+        slug: 'ondc',
+        desc: 'Direct open-network restaurant ordering',
+      },
     ],
   },
 ]
@@ -1112,6 +1222,38 @@ function SolutionsMenu() {
           <span className="text-[14px] font-medium text-navy-800">{s.name}</span>
         </a>
       ))}
+
+      {/* Highlighted Custom & White-Label Feature Card */}
+      <a
+        href="/solutions/white-label"
+        className="group col-span-2 my-1.5 flex items-center justify-between rounded-xl border border-kaaty-200/90 bg-orange-50/70 p-3 transition-all duration-200 hover:border-kaaty-400 hover:bg-orange-50 hover:shadow-xs"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-kaaty-500 text-white shadow-xs ring-1 ring-kaaty-400/50">
+            <Icon name="palette" size={17} />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-[13.5px] font-bold text-navy transition-colors group-hover:text-kaaty-700">
+                Custom & White-Label Outlets
+              </span>
+              <span className="rounded-full bg-kaaty-500 px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-white">
+                ENTERPRISE
+              </span>
+            </div>
+            <p className="mt-0.5 text-[12px] leading-tight text-navy-600 truncate">
+              Your brand, your app, your counter — end-to-end custom software for hotels, chains &
+              campuses.
+            </p>
+          </div>
+        </div>
+        <Icon
+          name="chevron-right"
+          size={16}
+          className="ml-2 shrink-0 text-kaaty-500 transition-transform duration-200 group-hover:translate-x-0.5"
+        />
+      </a>
+
       <a
         href="/solutions"
         className="col-span-2 mt-1 flex items-center justify-between border-t border-navy-100/80 px-3 pt-3 pb-1 text-[13px] font-semibold text-kaaty-600 hover:text-kaaty-700 transition-colors"
@@ -1125,27 +1267,31 @@ function SolutionsMenu() {
 
 function IntegrationsMenu() {
   return (
-    <div className="grid grid-cols-3 gap-3 p-4">
+    <div className="grid grid-cols-3 gap-5 p-5">
       {MENU_INTEGRATIONS.map((c) => (
-        <div key={c.group}>
-          <div className="mb-2 flex items-center gap-2 px-1">
-            <Icon name={c.icon} size={15} className="text-kaaty-500" />
+        <div key={c.group} className="flex flex-col">
+          <div className="mb-2.5 flex items-center gap-2 px-2">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-kaaty-50 text-kaaty-600 ring-1 ring-kaaty-100/60">
+              <Icon name={c.icon} size={14} />
+            </span>
             <span className="text-[11px] font-bold uppercase tracking-wider text-navy-500">
               {c.group}
             </span>
           </div>
-          <ul className="space-y-0.5">
+          <div className="flex flex-col gap-1">
             {c.items.map((i) => (
-              <li key={i.slug}>
-                <a
-                  href={`/integrations/${i.slug}`}
-                  className="block rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-navy-700 transition-colors hover:bg-kaaty-50 hover:text-kaaty-700"
-                >
+              <a
+                key={i.slug}
+                href={`/integrations/${i.slug}`}
+                className="group rounded-lg p-2 transition-all duration-200 hover:bg-navy-50/70"
+              >
+                <div className="text-[13.5px] font-semibold text-navy-800 transition-colors group-hover:text-kaaty-600">
                   {i.name}
-                </a>
-              </li>
+                </div>
+                <div className="mt-0.5 text-[11.5px] leading-snug text-navy-500">{i.desc}</div>
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
       ))}
     </div>
@@ -1165,8 +1311,8 @@ function ResourcesMenu() {
 type MenuConfig = { width: string; render: () => React.ReactElement }
 const MENUS: Record<string, MenuConfig> = {
   Products: { width: 'w-[600px]', render: ProductsMenu },
-  Solutions: { width: 'w-[520px]', render: SolutionsMenu },
-  Integrations: { width: 'w-[600px]', render: IntegrationsMenu },
+  Solutions: { width: 'w-[540px]', render: SolutionsMenu },
+  Integrations: { width: 'w-[760px]', render: IntegrationsMenu },
   Resources: { width: 'w-[360px]', render: ResourcesMenu },
 }
 
@@ -1190,11 +1336,14 @@ function Logo({ light = false }) {
 }
 
 function Navbar() {
+  const { pathname } = useRouter()
+  const cleanPath = pathname.replace(/\/$/, '') || '/'
   const [scrolled, setScrolled] = React.useState(false)
   const [open, setOpen] = React.useState<string | null>(null)
   const [mobile, setMobile] = React.useState(false)
   const [mAcc, setMAcc] = React.useState<string | null>(null)
   const closeT = React.useRef<number | null>(null)
+  const darkTop = cleanPath === '/enterprise' && !scrolled
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -1235,14 +1384,20 @@ function Navbar() {
         }`}
       >
         <Container className="flex h-[72px] items-center justify-between">
-          <Logo />
+          <Logo light={darkTop} />
 
           <nav className="hidden items-center gap-0.5 lg:flex" onMouseLeave={leave}>
             {dropdowns.map((k) => (
               <div key={k} onMouseEnter={() => enter(k)} className="relative">
                 <button
                   className={`flex items-center gap-1 rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
-                    open === k ? 'text-kaaty-600' : 'text-navy-800 hover:text-kaaty-600'
+                    darkTop
+                      ? open === k
+                        ? 'text-kaaty-400'
+                        : 'text-white/90 hover:text-white'
+                      : open === k
+                        ? 'text-kaaty-600'
+                        : 'text-navy-800 hover:text-kaaty-600'
                   }`}
                 >
                   {k}
@@ -1250,7 +1405,11 @@ function Navbar() {
                     name="chevron-down"
                     size={15}
                     className={`transition-transform duration-200 ${
-                      open === k ? 'rotate-180 text-kaaty-500' : 'text-navy-400'
+                      open === k
+                        ? 'rotate-180 text-kaaty-400'
+                        : darkTop
+                          ? 'text-white/60'
+                          : 'text-navy-400'
                     }`}
                   />
                 </button>
@@ -1258,14 +1417,17 @@ function Navbar() {
             ))}
             <a
               href="/pricing"
-              className="rounded-lg px-3.5 py-2 text-[14.5px] font-semibold text-navy-800 transition-colors hover:text-kaaty-600"
+              className={`rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
+                darkTop ? 'text-white/90 hover:text-white' : 'text-navy-800 hover:text-kaaty-600'
+              }`}
             >
               Pricing
             </a>
-
             <a
               href="/about"
-              className="rounded-lg px-3.5 py-2 text-[14.5px] font-semibold text-navy-800 transition-colors hover:text-kaaty-600"
+              className={`rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
+                darkTop ? 'text-white/90 hover:text-white' : 'text-navy-800 hover:text-kaaty-600'
+              }`}
             >
               About Us
             </a>
@@ -1310,7 +1472,9 @@ function Navbar() {
             </Button>
             <button
               onClick={() => setMobile(true)}
-              className="grid h-[36px] w-[36px] sm:h-10 sm:w-10 place-items-center rounded-xl text-navy ring-1 ring-inset ring-navy-200 lg:hidden"
+              className={`grid h-[36px] w-[36px] sm:h-10 sm:w-10 place-items-center rounded-xl ring-1 ring-inset lg:hidden ${
+                darkTop ? 'text-white ring-white/25' : 'text-navy ring-navy-200'
+              }`}
               aria-label="Open menu"
             >
               <Icon name="menu" size={20} />
@@ -1385,6 +1549,35 @@ function Navbar() {
                             </a>
                           ))}
                           <a
+                            href="/solutions/white-label"
+                            onClick={() => setMobile(false)}
+                            className="mt-2 flex items-center justify-between rounded-xl border border-kaaty-200 bg-orange-50/80 p-2.5 text-left"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-kaaty-500 text-white">
+                                <Icon name="palette" size={15} />
+                              </span>
+                              <div>
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-[13px] font-bold text-navy">
+                                    Custom & White-Label
+                                  </span>
+                                  <span className="rounded bg-kaaty-500 px-1.5 py-0.2 text-[9px] font-extrabold uppercase text-white">
+                                    ENTERPRISE
+                                  </span>
+                                </div>
+                                <p className="text-[11.5px] text-navy-500">
+                                  Your brand, your app, your counter
+                                </p>
+                              </div>
+                            </div>
+                            <Icon
+                              name="chevron-right"
+                              size={15}
+                              className="text-kaaty-500 shrink-0"
+                            />
+                          </a>
+                          <a
                             href="/solutions"
                             onClick={() => setMobile(false)}
                             className="mt-2 flex items-center justify-between rounded-lg bg-kaaty-50 px-3 py-2 text-[13.5px] font-semibold text-kaaty-700"
@@ -1396,19 +1589,24 @@ function Navbar() {
                       )}
                       {k === 'Integrations' &&
                         MENU_INTEGRATIONS.map((c) => (
-                          <div key={c.group} className="px-2 py-1.5">
+                          <div key={c.group} className="px-2 py-2">
                             <div className="text-[11px] font-bold uppercase tracking-wider text-navy-400">
                               {c.group}
                             </div>
-                            <div className="mt-1 flex flex-wrap gap-1.5">
+                            <div className="mt-1.5 flex flex-col gap-1.5">
                               {c.items.map((i) => (
                                 <a
                                   key={i.slug}
                                   href={`/integrations/${i.slug}`}
                                   onClick={() => setMobile(false)}
-                                  className="rounded-md bg-navy-50 px-2 py-1 text-[12.5px] text-navy-700"
+                                  className="flex flex-col rounded-lg bg-navy-50/70 px-3 py-2 text-left transition-colors hover:bg-navy-100/70"
                                 >
-                                  {i.name}
+                                  <span className="text-[13px] font-semibold text-navy-800">
+                                    {i.name}
+                                  </span>
+                                  <span className="text-[11px] leading-tight text-navy-500">
+                                    {i.desc}
+                                  </span>
                                 </a>
                               ))}
                             </div>
@@ -1790,9 +1988,9 @@ function TrustMarquee() {
           Trusted by growing food businesses & premier institutions
         </p>
       </Container>
-      <div className="marquee-wrap marquee-mask mt-8 overflow-hidden">
+      <div className="marquee-wrap marquee-mask mt-8 overflow-hidden py-3">
         <div
-          className="marquee-track gap-10 pr-10"
+          className="marquee-track items-center gap-10 pr-10 py-1"
           style={{ animationDuration: `${row.length * 3.8}s` }}
         >
           {row.map((l, i) => (
@@ -2041,7 +2239,7 @@ function IntegrationsSection() {
   ]
 
   return (
-    <section id="integrations" className="py-24 sm:py-28">
+    <section id="integrations" className="pt-20 pb-28 sm:pt-24 sm:pb-36">
       <Container>
         <SectionHead
           eyebrow="Integrations"
@@ -2053,16 +2251,16 @@ function IntegrationsSection() {
           sub="Sync your operations with India's leading payment gateways, hardware and delivery marketplaces."
         />
       </Container>
-      <div className="marquee-wrap marquee-mask mt-12 overflow-hidden">
+      <div className="marquee-wrap marquee-mask mt-10 sm:mt-12 overflow-hidden py-4 sm:py-5">
         <div
-          className="marquee-track gap-4 pr-4"
+          className="marquee-track items-center gap-4 pr-4 py-2"
           style={{ animationDuration: `${row.length * 2.5}s` }}
         >
           {row.map((it, i) => (
             <a
               key={i}
               href={`/integrations/${it.slug}`}
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-navy-100 bg-white px-5 py-3 shadow-soft transition-all duration-200 hover:border-kaaty-200 hover:shadow-lift"
+              className="flex shrink-0 items-center gap-2.5 rounded-full border border-navy-100 bg-white px-5 py-3 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-kaaty-200 hover:shadow-lift"
             >
               {'image' in it && it.image ? (
                 <span
@@ -2091,11 +2289,11 @@ function IntegrationsSection() {
         </div>
       </div>
       <Container>
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+        <div className="mt-14 sm:mt-16 grid gap-5 sm:grid-cols-3">
           {INTEGRATION_GROUPS.map((g) => (
             <div
               key={g.label}
-              className="rounded-2xl border border-navy-100 bg-white p-6 shadow-soft"
+              className="rounded-2xl border border-navy-100 bg-white p-6 sm:p-7 shadow-soft transition-all duration-200 hover:border-kaaty-200 hover:shadow-lift h-full flex flex-col justify-between"
             >
               <div className="flex items-center gap-2.5">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
@@ -2103,7 +2301,7 @@ function IntegrationsSection() {
                 </span>
                 <h3 className="font-display text-[16px] font-bold text-navy">{g.label}</h3>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {g.items.map((s) => (
                   <a
                     key={s}
@@ -2159,343 +2357,7 @@ function IndustrySolutions() {
   )
 }
 
-const PLAN_COLS = [
-  {
-    key: 'core',
-    name: 'Core',
-    desc: 'Single outlets moving off paper books.',
-    cta: 'Book A Demo',
-    popular: false,
-  },
-  {
-    key: 'growth',
-    name: 'Growth',
-    desc: 'High-volume restaurants, courts & canteens.',
-    cta: 'Book A Demo',
-    popular: true,
-  },
-  {
-    key: 'scale',
-    name: 'Scale',
-    desc: 'Multi-outlet franchise chains & campuses.',
-    cta: 'Contact Sales',
-    popular: false,
-  },
-]
-const PRICE_FEATURES = [
-  { name: 'Unlimited Users & Terminals', core: true, growth: true, scale: true },
-  { name: 'Cloud + Offline Billing', core: true, growth: true, scale: true },
-  { name: 'Inventory Module', core: true, growth: true, scale: true },
-  { name: '80+ Live Reports', core: true, growth: true, scale: true },
-  { name: 'In-built CRM & Loyalty', core: true, growth: true, scale: true },
-  { name: 'Visual KDS Panels', core: false, growth: true, scale: true },
-  { name: 'Scan & QR Table Ordering', core: false, growth: true, scale: true },
-  { name: 'Anti-Fraud UPI Sync', core: false, growth: true, scale: true },
-  { name: 'Smart TV Token Displays', core: false, growth: true, scale: true },
-  { name: 'Pine Labs POS Integration', core: false, growth: true, scale: true },
-  { name: 'White-Label Customer App', core: false, growth: false, scale: true },
-  { name: 'Closed-Loop Student Wallets', core: false, growth: false, scale: true },
-  { name: 'On-Demand Feature Engineering', core: false, growth: false, scale: true },
-  { name: '24/7 Dedicated Support', core: false, growth: false, scale: true },
-]
-
-function Cell({ on }: { on: boolean }) {
-  return on ? (
-    <span className="mx-auto grid h-6 w-6 place-items-center rounded-full bg-kaaty-50 text-kaaty-600">
-      <Icon name="check" size={14} strokeWidth={3} />
-    </span>
-  ) : (
-    <span className="mx-auto grid h-6 w-6 place-items-center rounded-full bg-navy-50 text-navy-300">
-      <Icon name="x" size={13} strokeWidth={2.5} />
-    </span>
-  )
-}
-
-function Pricing({ compact = false }: { compact?: boolean }) {
-  const [showAll, setShowAll] = React.useState(false)
-  const rows = showAll ? PRICE_FEATURES : PRICE_FEATURES.slice(0, 9)
-  return (
-    <section
-      id="pricing"
-      className={`border-y border-navy-100 bg-navy-50/40 ${compact ? 'pt-[128px] pb-24 sm:pt-[144px]' : 'py-24 sm:py-28'}`}
-    >
-      <Container>
-        <SectionHead
-          eyebrow="Plans & pricing"
-          title={
-            <>
-              Pricing that <span className="gradient-text">scales with you</span>
-            </>
-          }
-          sub="A clear breakdown of what each plan offers. Prices are tailored to your outlets — book a demo for an exact, localized quote."
-        />
-        <div className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-soft">
-          <div className="grid grid-cols-[1.4fr_repeat(3,1fr)] border-b border-navy-100">
-            <div className="hidden p-6 sm:block">
-              <div className="font-display text-[18px] font-extrabold text-navy">Key Features</div>
-              <div className="mt-1 text-[12.5px] text-navy-400">What each plan includes</div>
-            </div>
-            <div className="p-4 text-center sm:hidden">
-              <div className="font-display text-[14px] font-bold text-navy">Plans</div>
-            </div>
-            {PLAN_COLS.map((p) => (
-              <div
-                key={p.key}
-                className={`relative p-4 text-center sm:p-6 ${p.popular ? 'bg-navy-900 text-white' : ''}`}
-              >
-                {p.popular && (
-                  <span className="absolute right-2 top-2 rounded-full bg-kaaty-500 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-white">
-                    Popular
-                  </span>
-                )}
-                <div
-                  className={`font-display text-[17px] font-extrabold sm:text-[20px] ${p.popular ? 'text-white' : 'text-navy'}`}
-                >
-                  {p.name}
-                </div>
-                <div
-                  className={`mt-1 hidden text-[11.5px] leading-snug sm:block ${p.popular ? 'text-navy-300' : 'text-navy-400'}`}
-                >
-                  {p.desc}
-                </div>
-                <a
-                  href={`/demo?source=pricing_${p.key}`}
-                  className={`mt-3 inline-flex w-full items-center justify-center rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${
-                    p.popular
-                      ? 'bg-kaaty-500 text-white hover:bg-kaaty-400'
-                      : 'bg-white text-kaaty-700 ring-1 ring-inset ring-kaaty-200 hover:bg-kaaty-50'
-                  }`}
-                >
-                  {p.cta}
-                </a>
-              </div>
-            ))}
-          </div>
-          {rows.map((f, i) => (
-            <div
-              key={f.name}
-              className={`grid grid-cols-[1.4fr_repeat(3,1fr)] items-center ${i % 2 ? 'bg-navy-50/40' : ''}`}
-            >
-              <div className="px-4 py-3.5 text-[12.5px] font-medium text-navy-700 sm:px-6 sm:text-[14px]">
-                {f.name}
-              </div>
-              <div className="px-2 py-3.5">
-                <Cell on={f.core} />
-              </div>
-              <div className="px-2 py-3.5">
-                <Cell on={f.growth} />
-              </div>
-              <div className="px-2 py-3.5">
-                <Cell on={f.scale} />
-              </div>
-            </div>
-          ))}
-          <button
-            onClick={() => setShowAll((s) => !s)}
-            className="flex w-full items-center justify-center gap-1.5 border-t border-navy-100 py-4 text-[13.5px] font-semibold text-kaaty-600 transition-colors hover:bg-kaaty-50"
-          >
-            {showAll ? 'Show less' : 'Show all features'}{' '}
-            <Icon name={showAll ? 'chevron-up' : 'chevron-down'} size={16} />
-          </button>
-        </div>
-        <p className="mx-auto mt-6 max-w-3xl rounded-xl bg-white px-5 py-3.5 text-center text-[13px] text-navy-500 ring-1 ring-navy-100">
-          <span className="font-semibold text-navy-700">Note:</span> Local pricing may vary based on
-          your region & currency. Contact us for accurate, localized rates.
-        </p>
-      </Container>
-    </section>
-  )
-}
-
-function PricingPage() {
-  return (
-    <>
-      <Pricing compact />
-      <FAQ />
-      <DemoForm />
-    </>
-  )
-}
-
-const STATS = [
-  { v: '0 sec', l: 'Counter-to-kitchen sync', icon: 'refresh-cw' },
-  { v: '80%', l: 'Less queue wait time', icon: 'timer' },
-  { v: '100%', l: 'UPI fraud screenshots blocked', icon: 'shield-check' },
-  { v: '15+', l: 'Connected products & modules', icon: 'layers' },
-]
-
-function AboutContent() {
-  return (
-    <section className="py-20 sm:py-24">
-      <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div className="reveal">
-            <Eyebrow>Our story</Eyebrow>
-            <h2 className="mt-5 font-display text-[clamp(1.9rem,3.8vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-.025em] text-navy">
-              Built From Real <span className="gradient-text">Campus Problems</span>
-            </h2>
-            <div className="mt-6 space-y-4 text-[15.5px] leading-relaxed text-navy-600">
-              <p>
-                Kaaty started inside high-volume college campuses to solve real operational stress:
-                fake payment screenshots, long lines, and communication bottlenecks between the
-                front counter and the kitchen.
-              </p>
-              <p>
-                By building a real-time connected platform, we completely eliminated waiting times
-                and secured revenue leakage points.
-              </p>
-              <p>
-                Today, that same robust engine powers restaurants, cafes, multi-vendor food courts,
-                hotels and educational institutions across the region — through a single, complete
-                food-tech ecosystem.
-              </p>
-            </div>
-            <div className="mt-7 inline-flex items-center gap-3 rounded-2xl border border-navy-100 bg-navy-50/60 px-5 py-3.5">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-navy-900 text-white">
-                <Icon name="building-2" size={17} />
-              </span>
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-navy-400">
-                  A product by
-                </div>
-                <div className="font-display text-[15px] font-bold text-navy">
-                  Benvora Groups Private Limited
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="reveal grid grid-cols-2 gap-4">
-            {STATS.map((s, i) => (
-              <div
-                key={s.l}
-                className={`rounded-2xl border border-navy-100 bg-white p-6 shadow-soft ${i % 2 ? 'sm:mt-6' : ''}`}
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
-                  <Icon name={s.icon} size={20} />
-                </span>
-                <div className="mt-4 font-display text-[clamp(1.7rem,3vw,2.2rem)] font-extrabold tracking-tight text-navy">
-                  {s.v}
-                </div>
-                <div className="mt-1 text-[13.5px] font-medium leading-snug text-navy-500">
-                  {s.l}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function AboutPage() {
-  return (
-    <>
-      <section className="relative overflow-hidden pt-[136px] sm:pt-[152px]">
-        <div className="pointer-events-none absolute inset-0 grid-bg grid-bg-fade" />
-        <Container className="relative pb-2 text-center">
-          <Eyebrow className="mx-auto">About Kaaty</Eyebrow>
-          <h1 className="mx-auto mt-5 max-w-3xl font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-.03em] text-navy">
-            A complete food-tech ecosystem —{' '}
-            <span className="gradient-text">not just billing software</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-[clamp(1rem,1.4vw,1.18rem)] text-navy-500">
-            We connect every part of a food business in real time, from the counter to the kitchen
-            to the customer phone.
-          </p>
-        </Container>
-      </section>
-      <AboutContent />
-      <Testimonials />
-      <DemoForm />
-    </>
-  )
-}
-
-const FAQS = [
-  {
-    q: 'Is Kaaty just a POS, or a full platform?',
-    a: 'Kaaty is a complete food-business operating system. POS billing is one module — alongside KDS, mobile ordering, QR, kiosks, token boards, inventory, CRM, vendor management, analytics and custom development.',
-  },
-  {
-    q: 'Can I start with one product and add more later?',
-    a: 'Absolutely. Every module works standalone and snaps into the rest of the platform whenever you are ready — no migration, no re-training.',
-  },
-  {
-    q: 'Does it integrate with Pine Labs and payment gateways?',
-    a: 'Yes. Kaaty has deep native Pine Labs integration plus Easebuzz, Razorpay, PhonePe, Cashfree and Paytm — with real-time, fraud-proof UPI confirmation.',
-  },
-  {
-    q: 'Will you build custom features for my business?',
-    a: 'Yes — this is where Kaaty stands apart. Our engineering team builds bespoke workflows, dashboards, websites, white-label apps and campus integrations tailored to you.',
-  },
-  {
-    q: 'Can Kaaty manage multiple branches from one screen?',
-    a: 'Yes. The Business App gives owners live multi-outlet aggregation, automated settlements and master menu management across your entire chain.',
-  },
-  {
-    q: 'How quickly can we go live?',
-    a: 'Most outlets go live the same week. We handle menu setup, data import and staff training so there is zero downtime.',
-  },
-]
-
-function FAQ() {
-  const [open, setOpen] = React.useState(0)
-  return (
-    <section className="border-t border-navy-100 bg-navy-50/40 py-24 sm:py-28">
-      <Container>
-        <SectionHead
-          eyebrow="FAQ"
-          title={
-            <>
-              Questions, <span className="gradient-text">answered</span>
-            </>
-          }
-          sub="Everything you need to know before booking a demo."
-        />
-        <div className="mx-auto mt-12 max-w-3xl space-y-3">
-          {FAQS.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <div
-                key={i}
-                className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
-                  isOpen ? 'border-kaaty-200 shadow-soft' : 'border-navy-100'
-                }`}
-              >
-                <button
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
-                >
-                  <span className="font-display text-[15.5px] font-bold text-navy sm:text-[17px]">
-                    {f.q}
-                  </span>
-                  <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${isOpen ? 'bg-kaaty-500 text-white' : 'bg-navy-50 text-navy-600'}`}
-                  >
-                    <Icon name={isOpen ? 'minus' : 'plus'} size={17} />
-                  </span>
-                </button>
-                <div
-                  className="grid transition-all duration-300 ease-out"
-                  style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-navy-500 sm:px-6">
-                      {f.a}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </Container>
-    </section>
-  )
-}
-
-function FinalCTA() {
+function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
   const cols = [
     {
       h: 'Products',
@@ -2504,6 +2366,7 @@ function FinalCTA() {
         ['Kaaty KDS', '/products/kds'],
         ['Mobile App', '/products/mobile-app'],
         ['Business App', '/products/business-app'],
+        ['Vendor App', '/products/vendor-app'],
         ['QR Ordering', '/products/qr-ordering'],
         ['Self Kiosk', '/products/kiosk'],
       ],
@@ -2521,8 +2384,9 @@ function FinalCTA() {
     {
       h: 'Company',
       links: [
-        ['About Us', '/about'],
         ['Pricing', '/pricing'],
+        ['Enterprise', '/enterprise'],
+        ['About Us', '/about'],
         ['Resources', '/resources'],
         ['Book a Demo', '/demo?source=footer'],
       ],
@@ -2539,27 +2403,33 @@ function FinalCTA() {
     },
   ]
   return (
-    <footer className="relative overflow-hidden bg-navy-950 text-white">
+    <footer
+      className={`relative overflow-hidden bg-navy-950 text-white ${
+        !showCtaBanner ? 'border-t border-white/10' : ''
+      }`}
+    >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(255,107,0,.28),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-0 dotgrid opacity-30" />
       <Container className="relative">
-        <div className="border-b border-white/10 py-20 text-center sm:py-24">
-          <Eyebrow className="mx-auto bg-white/10 text-kaaty-300 ring-white/10">
-            Get started
-          </Eyebrow>
-          <h2 className="mx-auto mt-5 max-w-3xl font-display text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-.03em]">
-            Ready To Modernize Your <span className="gradient-text">Food Business?</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-navy-300">
-            Book your free custom demo today to minimize order friction, secure your revenue, and
-            transform customer satisfaction.
-          </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button as="a" href="/demo?source=bottom_cta" size="lg" icon="arrow-right">
-              Book a Free Demo
-            </Button>
+        {showCtaBanner && (
+          <div className="border-b border-white/10 py-20 text-center sm:py-24">
+            <Eyebrow className="mx-auto bg-white/10 text-kaaty-300 ring-white/10">
+              Get started
+            </Eyebrow>
+            <h2 className="mx-auto mt-5 max-w-3xl font-display text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-.03em]">
+              Ready To Modernize Your <span className="gradient-text">Food Business?</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-navy-300">
+              Book your free custom demo today to minimize order friction, secure your revenue, and
+              transform customer satisfaction.
+            </p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button as="a" href="/demo?source=bottom_cta" size="lg" icon="arrow-right">
+                Book a Free Demo
+              </Button>
+            </div>
           </div>
-        </div>
+        )}
         <div className="grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="max-w-xs">
             <Logo light />
@@ -2716,7 +2586,7 @@ function HeroVisual({ kind = 'pos' }: HeroVisualProps) {
   )
 }
 
-function SubHero({ eyebrow, title, sub, cta = 'Take a Free Demo', visual = 'pos' }: SubHeroProps) {
+function SubHero({ eyebrow, title, sub, cta = 'Book a Free Demo', visual = 'pos' }: SubHeroProps) {
   return (
     <section className="relative overflow-hidden pt-[120px] sm:pt-[136px]">
       <div className="pointer-events-none absolute inset-0 grid-bg grid-bg-fade" />
@@ -2737,9 +2607,6 @@ function SubHero({ eyebrow, title, sub, cta = 'Take a Free Demo', visual = 'pos'
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button as="a" href="/demo?source=subhero" size="lg" icon="arrow-right">
                 {cta}
-              </Button>
-              <Button as="a" href="/pricing" size="lg" variant="outline">
-                View Pricing
               </Button>
             </div>
           </div>
@@ -3141,6 +3008,15 @@ function DemoForm() {
   }, [])
 
   const [industryContext] = React.useState<string | null>(initialIndustry)
+  const pricingContext = React.useMemo(() => {
+    if (typeof window === 'undefined') return null
+    try {
+      const parsed = parsePricingEnquiryParams(window.location.search)
+      return parsed.calculation
+    } catch {
+      return null
+    }
+  }, [])
   const [form, setForm] = React.useState<DemoFormData>({
     name: '',
     business: '',
@@ -3182,9 +3058,14 @@ function DemoForm() {
           if (match) {
             const val = decodeURIComponent(match[1])
             const map: Record<string, string> = {
-              pricing_core: 'Pricing: Core',
-              pricing_growth: 'Pricing: Growth',
-              pricing_scale: 'Pricing: Scale',
+              pricing_configurator: pricingContext
+                ? `Pricing Configurator: ${pricingContext.planLabel} (${formatINR(pricingContext.monthlyTotal)}/outlet/mo)`
+                : 'Pricing Configurator',
+              pricing_dash: 'Pricing: KAATY Dash',
+              pricing_flow: 'Pricing: KAATY Flow',
+              pricing_360: 'Pricing: KAATY 360',
+              pricing_custom: 'Pricing: Custom Plan',
+              enterprise_page: 'Enterprise Sales',
               header_nav: 'Header Navigation',
               mobile_menu: 'Mobile Menu',
               hero: 'Homepage Hero',
@@ -3216,7 +3097,12 @@ function DemoForm() {
             phone: form.phone.trim() ? `${countryCode} ${form.phone.trim()}` : undefined,
             email: form.email.trim() || undefined,
             type: form.type || undefined,
-            message: form.message.trim() || undefined,
+            message:
+              pricingContext && form.message.trim()
+                ? `${formatPricingSummaryForMessage(pricingContext)}\n\n${form.message.trim()}`
+                : pricingContext
+                  ? formatPricingSummaryForMessage(pricingContext)
+                  : form.message.trim() || undefined,
             source: sourceStr,
           }),
         })
@@ -3230,7 +3116,7 @@ function DemoForm() {
       }
     }, 1500)
     return () => clearTimeout(timer)
-  }, [form, partialId, sent, countryCode])
+  }, [form, partialId, sent, countryCode, pricingContext])
 
   const startedRef = React.useRef(false)
 
@@ -3282,9 +3168,14 @@ function DemoForm() {
       if (match) {
         const val = decodeURIComponent(match[1])
         const map: Record<string, string> = {
-          pricing_core: 'Pricing: Core',
-          pricing_growth: 'Pricing: Growth',
-          pricing_scale: 'Pricing: Scale',
+          pricing_configurator: pricingContext
+            ? `Pricing Configurator: ${pricingContext.planLabel} (${formatINR(pricingContext.monthlyTotal)}/outlet/mo)`
+            : 'Pricing Configurator',
+          pricing_dash: 'Pricing: KAATY Dash',
+          pricing_flow: 'Pricing: KAATY Flow',
+          pricing_360: 'Pricing: KAATY 360',
+          pricing_custom: 'Pricing: Custom Plan',
+          enterprise_page: 'Enterprise Sales',
           header_nav: 'Header Navigation',
           mobile_menu: 'Mobile Menu',
           hero: 'Homepage Hero',
@@ -3316,7 +3207,12 @@ function DemoForm() {
           phone: `${countryCode} ${form.phone.trim()}`,
           email: form.email.trim(),
           type: form.type,
-          message: form.message.trim() || undefined,
+          message:
+            pricingContext && form.message.trim()
+              ? `${formatPricingSummaryForMessage(pricingContext)}\n\n${form.message.trim()}`
+              : pricingContext
+                ? formatPricingSummaryForMessage(pricingContext)
+                : form.message.trim() || undefined,
           source: sourceStr,
         }),
       })
@@ -3395,6 +3291,48 @@ function DemoForm() {
                     <span>
                       Tailored walkthrough configured for <strong>{industryContext}</strong>
                     </span>
+                  </div>
+                )}
+                {pricingContext && (
+                  <div
+                    data-testid="demo-pricing-summary"
+                    className="mt-6 rounded-2xl border border-kaaty-200 bg-kaaty-50/60 p-4 text-[13.5px]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-navy-950 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+                          {pricingContext.planLabel}
+                        </span>
+                        <span className="font-display text-[16px] font-extrabold text-navy tabular-nums">
+                          {formatINR(pricingContext.monthlyTotal)}
+                          <span className="text-[12px] font-medium text-navy-500">/outlet/mo</span>
+                        </span>
+                      </div>
+                      <a
+                        href={`/pricing?modules=${pricingContext.selectedModules.join(',')}`}
+                        className="text-[12px] font-semibold text-kaaty-700 underline underline-offset-2 hover:text-kaaty-800"
+                      >
+                        Edit selection
+                      </a>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {pricingContext.moduleDetails.map((m) => (
+                        <span
+                          key={m.id}
+                          className="rounded-md border border-kaaty-200/80 bg-white px-2 py-0.5 text-[12px] font-medium text-navy-700"
+                        >
+                          {m.name} ({formatINR(m.monthlyPrice)})
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-navy-500">
+                      <span>Excl. taxes &amp; hardware</span>
+                      {pricingContext.savings > 0 && (
+                        <span className="font-semibold text-emerald-700">
+                          Bundle savings: −{formatINR(pricingContext.savings)}/mo
+                        </span>
+                      )}
+                    </div>
                   </div>
                 )}
                 <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
@@ -3644,7 +3582,15 @@ function DemoForm() {
                     </span>
                     Protected — we never share your details.
                   </div>
-                  {submitError && <p className="text-[13px] text-red-500">{submitError}</p>}
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700"
+                    >
+                      <Icon name="alert-triangle" size={16} className="mt-0.5 shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
                   <Button
                     as="button"
                     type="submit"
@@ -4156,111 +4102,7 @@ function Home() {
 }
 
 function JourneyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  if (!isOpen) return null
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12">
-      <div
-        className="absolute inset-0 bg-navy-900/40 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      />
-      <div className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-navy-100 px-6 py-4 sm:px-8">
-          <h2 className="font-display text-[18px] font-bold text-navy">Startup Journey Report</h2>
-          <button
-            onClick={onClose}
-            className="grid h-10 w-10 place-items-center rounded-full bg-navy-50 text-navy-500 transition-colors hover:bg-navy-100 hover:text-navy-900"
-          >
-            <Icon name="x" size={20} />
-          </button>
-        </div>
-
-        <div className="overflow-y-auto p-6 sm:p-10">
-          <div className="mb-10 text-center">
-            <Eyebrow className="mx-auto">Our Story</Eyebrow>
-            <h1 className="mx-auto mt-4 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-extrabold leading-[1.1] tracking-[-.03em] text-navy">
-              The Story Behind <span className="gradient-text">Kaaty</span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-[16px] text-navy-500 sm:text-[18px]">
-              From Solving College Canteen Queues to Building India's Smart Campus Ecosystem.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4 text-[14px] text-navy-400 sm:gap-6">
-              <div className="flex items-center gap-2">
-                <Icon name="user" size={16} />
-                <span>Founders: Bhargav P. & Nishanth M.</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Icon name="calendar" size={16} />
-                <span>Aug 2026</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="prose prose-lg mx-auto prose-headings:font-display prose-headings:font-bold prose-h2:text-navy prose-p:text-navy-600 prose-li:text-navy-600">
-            <h2>The Problem</h2>
-            <p>
-              Every successful startup begins with a problem, and KAATY is no exception. The idea
-              emerged from a simple everyday experience shared by thousands of college students.
-              During their first year at KG Reddy College of Engineering and Technology, the
-              founding team regularly experienced long queues at the college canteen. This daily
-              inconvenience prompted a simple but powerful question:{' '}
-              <em>
-                "Why should students spend their valuable break time standing in queues just to
-                order food?"
-              </em>
-            </p>
-
-            <h2>Our Solution Evolution</h2>
-            <p>
-              This realization transformed KAATY from a basic ordering application into a
-              comprehensive SaaS solution capable of managing every stage of the food service
-              process. What started as a paper prototype evolved through:
-            </p>
-            <ul>
-              <li>
-                <strong>Phase 1:</strong> A simple Android app to view menus and order.
-              </li>
-              <li>
-                <strong>Phase 2:</strong> Adding a dashboard for the canteen staff to accept orders.
-              </li>
-              <li>
-                <strong>Phase 3:</strong> Integrating a Kitchen Display System (KDS) to eliminate
-                paper tokens.
-              </li>
-              <li>
-                <strong>Phase 4:</strong> Developing Vendor Dashboards and Business Analytics for
-                administrators.
-              </li>
-            </ul>
-
-            <h2>Pilot Deployment & Validation</h2>
-            <p>
-              The pilot deployment at KG Reddy College of Engineering and Technology provided
-              crucial validation for our ecosystem. The results spoke for themselves:
-            </p>
-            <ul>
-              <li>
-                Observed a <strong>40% reduction</strong> in average queue waiting time.
-              </li>
-              <li>
-                Over <strong>70% of regular canteen users</strong> transitioned to the digital
-                platform within the first month.
-              </li>
-              <li>Canteen staff reported significantly fewer errors in order preparation.</li>
-            </ul>
-
-            <h2>Looking Ahead</h2>
-            <p>
-              Today, KAATY is more than just a food-ordering app; it is a testament to the power of
-              student-led innovation. With a validated pilot, a robust technology stack, and a clear
-              vision for the future, KAATY is poised to lead the digital transformation of
-              educational ecosystems nationwide, building the true "Smart Campus OS".
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+  return <StartupJourneyModal isOpen={isOpen} onClose={onClose} />
 }
 
 function ContactPage() {
@@ -4288,13 +4130,14 @@ function renderRoute(pathname: string) {
   const cleanPath = pathname.replace(/\/$/, '') || '/'
   const seg = cleanPath.split('/').filter(Boolean)
   if (seg.length === 0) return <Home />
-  if (seg[0] === 'pricing') {
-    trackEvent('pricing_view')
-    return <PricingPage />
-  }
+  if (seg[0] === 'pricing') return <PricingPage />
+  if (seg[0] === 'enterprise') return <EnterprisePage />
   if (seg[0] === 'resources') return <ResourcesPage />
-  if (seg[0] === 'about') return <AboutPage />
-  if (seg[0] === 'demo') return <ContactPage />
+  if (seg[0] === 'about' || seg[0] === 'about-us') {
+    trackEvent('page_view', { path: `/${seg[0]}` })
+    return <AboutUsPage />
+  }
+  if (seg[0] === 'demo' || seg[0] === 'book-demo') return <ContactPage />
   if (seg[0] === 'products' && seg[1]) {
     const prodSlug = seg[1] === 'analytics' ? 'business' : seg[1]
 
@@ -4343,19 +4186,32 @@ function renderRoute(pathname: string) {
       trackEvent('solution_page_view', { solution_slug: 'all' })
       return <SolutionsHubPage />
     }
+    if (seg[1] === 'white-label') {
+      trackEvent('solution_page_view', { solution_slug: 'white-label' })
+      return <WhiteLabelPage />
+    }
     if (INDUSTRY_SOLUTIONS[seg[1]] || SOLUTIONS[seg[1] as keyof typeof SOLUTIONS]) {
       trackEvent('solution_page_view', { solution_slug: seg[1] })
       return <SolutionPage slug={seg[1]} />
     }
     return <NotFound />
   }
-  if (
-    seg[0] === 'integrations' &&
-    seg[1] &&
-    INTEGRATION_PAGES[seg[1] as keyof typeof INTEGRATION_PAGES]
-  ) {
-    trackEvent('integration_page_view', { integration_slug: seg[1] })
-    return <IntegrationPage slug={seg[1]} />
+  if (seg[0] === 'integrations') {
+    if (seg[1] === 'thermal-printers' || seg[1] === 'thermal-printer') {
+      if (typeof window !== 'undefined') {
+        window.history.replaceState(null, '', '/products/pos#hardware')
+      }
+      return <KaatyPosPage />
+    }
+    if (seg[1] && ENTERPRISE_INTEGRATIONS[seg[1]]) {
+      trackEvent('integration_page_view', { integration_slug: seg[1] })
+      return <EnterpriseIntegrationPage slug={seg[1]} />
+    }
+    if (seg[1] && INTEGRATION_PAGES[seg[1] as keyof typeof INTEGRATION_PAGES]) {
+      trackEvent('integration_page_view', { integration_slug: seg[1] })
+      return <IntegrationPage slug={seg[1]} />
+    }
+    return <NotFound />
   }
   return <NotFound />
 }
@@ -4375,9 +4231,11 @@ function App() {
     return () => cleanupScroll()
   }, [pathname])
 
-  // Scroll to top on navigation
+  // Scroll to top on navigation (unless navigating to a hash anchor)
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
   }, [pathname])
 
   useReveal()
@@ -4390,12 +4248,18 @@ function App() {
     return () => clearTimeout(t)
   }, [pathname])
 
+  const cleanPath = pathname.replace(/\/$/, '') || '/'
+  // Only the home page relies on the global CTA banner above the footer.
+  // Dedicated product pages, solutions, integrations, and demo pages
+  // feature their own tailored contextual CTA section or interactive DemoForm.
+  const showGlobalCta = cleanPath === '/'
+
   return (
     <>
       <ScrollProgress />
       <Navbar />
       <main key={pathname}>{renderRoute(pathname)}</main>
-      <FinalCTA />
+      <FinalCTA showCtaBanner={showGlobalCta} />
     </>
   )
 }

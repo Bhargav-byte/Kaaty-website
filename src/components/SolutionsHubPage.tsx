@@ -36,8 +36,8 @@ export function SolutionsHubPage() {
               <Button as="a" href="/demo?source=solutions_hub" size="lg" icon="arrow-right">
                 Book a Tailored Demo
               </Button>
-              <Button as="a" href="/pricing" size="lg" variant="outline">
-                Compare Plans
+              <Button as="a" href="#industry-comparison" size="lg" variant="outline">
+                Compare Capabilities
               </Button>
             </div>
           </div>
