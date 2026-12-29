@@ -332,9 +332,6 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
             <Button as="a" href="/demo?source=about_cta" size="lg" icon="arrow-right">
               Book a Free Demo
             </Button>
-            <Button as="a" href="/pricing" variant="outline" size="lg">
-              View Plans & Pricing
-            </Button>
           </div>
         </Container>
       </section>

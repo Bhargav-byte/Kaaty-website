@@ -26,12 +26,24 @@ const ROUTE_CONTENT = {
     cta: 'Book a Free Demo',
   },
   '/pricing': {
-    heading: 'Transparent Pricing for Outlets, Campuses & Food Courts',
+    heading: 'Simple pricing that fits your outlet',
     subheading:
-      'Choose from Core, Growth, and Scale plans. Zero hidden fees, free hardware consultation, and dedicated onboarding.',
-    cta: 'Get Started',
+      'Choose KAATY Dash (₹299/mo), Flow (₹799/mo), or 360 (₹999/mo), or build a custom module stack. Prices are per outlet, per month, excluding taxes and hardware.',
+    cta: 'Build Your Plan',
+  },
+  '/enterprise': {
+    heading: 'KAATY Enterprise — Custom platform rollouts for growing food groups',
+    subheading:
+      'Multi-outlet and multi-brand management, centralized HQ dashboard, role-based permissions, audit history, custom APIs, dedicated onboarding, and priority support subject to an agreed support policy.',
+    cta: 'Contact Enterprise Sales',
   },
   '/demo': {
+    heading: 'See Kaaty in Action for Your Food Business',
+    subheading:
+      'A live, no-commitment walkthrough tailored to how you operate. Request a demo and our specialist team will reach out.',
+    cta: 'Submit Demo Request',
+  },
+  '/book-demo': {
     heading: 'See Kaaty in Action for Your Food Business',
     subheading:
       'A live, no-commitment walkthrough tailored to how you operate. Request a demo and our specialist team will reach out.',
@@ -151,11 +163,71 @@ const ROUTE_CONTENT = {
       'Stay connected to your food business wherever you are. Monitor performance, track settlements, manage menu and stock, and keep an eye on your operations — all from the Kaaty Business App.',
     cta: 'Book a Free Demo',
   },
-  '/integrations/razorpay': {
-    heading: 'Razorpay Integration — Seamless Payments for Kaaty',
+  '/integrations/easebuzz': {
+    heading: 'Easebuzz Integration — Payment Gateway & Split Settlements for Kaaty',
     subheading:
-      'Accept credit cards, debit cards, net banking, and UPI payments seamlessly at counter and mobile checkout.',
-    cta: 'Connect Razorpay',
+      'Automate dynamic UPI QR codes, instant split settlements, and T+1 vendor bank payouts with Easebuzz and Kaaty POS.',
+    cta: 'Explore Easebuzz Integration',
+  },
+  '/integrations/razorpay': {
+    heading: 'Razorpay Integration — Cards, NetBanking & UPI for Kaaty',
+    subheading:
+      'Accept credit cards, debit cards, net banking, and UPI payments seamlessly at counter and mobile checkout with Kaaty and Razorpay.',
+    cta: 'Explore Razorpay Integration',
+  },
+  '/integrations/phonepe': {
+    heading: 'PhonePe Integration — Zero-Friction UPI Intent & Instant Audio Confirmation',
+    subheading:
+      'Eliminate fake payment screenshots and counter delays with dynamic UPI QR and real-time payment confirmation powered by PhonePe and Kaaty.',
+    cta: 'Explore PhonePe Integration',
+  },
+  '/integrations/pine-labs': {
+    heading: 'Pine Labs Integration — PAX A910S All-in-One Payment & KOT Terminal',
+    subheading:
+      'Sync billing totals directly to Pine Labs Android smart terminals for contactless tap, chip card, and instant thermal KOT printing.',
+    cta: 'Explore Pine Labs Integration',
+  },
+  '/integrations/smart-token-boards': {
+    heading: 'Smart Token Board Integration — Android TV & Google Cast Display Sync',
+    subheading:
+      'Turn standard smart TVs and monitors into live food readiness displays with millisecond token sync from Kaaty KDS.',
+    cta: 'Explore Token Board Integration',
+  },
+  '/integrations/self-order-kiosks': {
+    heading: 'Self-Order Kiosks Integration — Queue-Busting Interactive Terminals',
+    subheading:
+      'Empower guests to browse visual menus, customize items, and pay via UPI or card without waiting in counter lines.',
+    cta: 'Explore Self-Order Kiosks',
+  },
+  '/integrations/whatsapp-automation': {
+    heading: 'WhatsApp Automation Integration — Automated Order Alerts & Digital Bills',
+    subheading:
+      'Keep customers updated with real-time pickup alerts, digital PDF receipts, and order progress directly on WhatsApp with 98% open rates.',
+    cta: 'Explore WhatsApp Automation',
+  },
+  '/integrations/swiggy-zomato': {
+    heading: 'Swiggy & Zomato Integration — Unified Multi-Channel Aggregator Sync',
+    subheading:
+      'Manage Swiggy and Zomato online orders from a single screen. Synchronize menus, auto-route tickets to kitchen displays, and automate stockouts.',
+    cta: 'Explore Swiggy & Zomato Integration',
+  },
+  '/integrations/swiggy': {
+    heading: 'Swiggy Integration — Two-Way Menu & Order Sync for Kaaty',
+    subheading:
+      'Receive Swiggy orders directly in your Kaaty KDS with automated stock marking and rider arrival alerts.',
+    cta: 'Explore Swiggy Integration',
+  },
+  '/integrations/zomato': {
+    heading: 'Zomato Integration — Direct KDS Order Sync for Kaaty',
+    subheading:
+      'Auto-accept Zomato online orders into kitchen tickets without juggling multiple tablets.',
+    cta: 'Explore Zomato Integration',
+  },
+  '/integrations/ondc': {
+    heading: 'ONDC Network Integration — Open Digital Commerce Ordering',
+    subheading:
+      'List your outlet catalog across buyer apps on the Open Network for Digital Commerce with zero middleman commissions.',
+    cta: 'Explore ONDC Integration',
   },
 }
 
@@ -310,6 +382,27 @@ for (const [route, meta] of Object.entries(ROUTE_METADATA)) {
   fs.mkdirSync(targetDir, { recursive: true })
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8')
   generatedCount++
+}
+
+// Generate redirect stubs for legacy thermal printer routes to /products/pos#hardware
+const thermalRedirectHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to Kaaty POS Hardware Compatibility...</title>
+  <meta http-equiv="refresh" content="0; url=/products/pos#hardware">
+  <link rel="canonical" href="https://www.kaaty.co.in/products/pos">
+</head>
+<body>
+  <p>Redirecting to <a href="/products/pos#hardware">Kaaty POS Hardware Compatibility</a>...</p>
+  <script>window.location.replace('/products/pos#hardware');</script>
+</body>
+</html>`
+
+for (const redirPath of ['integrations/thermal-printers', 'integrations/thermal-printer']) {
+  const targetDir = path.join(distDir, redirPath)
+  fs.mkdirSync(targetDir, { recursive: true })
+  fs.writeFileSync(path.join(targetDir, 'index.html'), thermalRedirectHtml, 'utf8')
 }
 
 console.log(`Prerender complete: Generated ${generatedCount} static crawlable HTML pages.`)
