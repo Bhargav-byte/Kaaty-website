@@ -28,6 +28,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The Google verification file is a plain-text token, not a user-facing page.
+      # Move only this job's copy. The production build still includes it.
+      - name: Separate Search Console token from Lighthouse pages
+        run: mv dist/googlee5f0bf698b27cccb.html "$RUNNER_TEMP/"
+
       - name: Run Lighthouse CI
         run: npx @lhci/cli@0.14.x autorun
 

@@ -830,7 +830,12 @@ function PricingPageContent({ search }: { search: string }) {
               sub="Every plan scales per outlet, per month—upgrade or adjust modules as your operations grow."
             />
 
-            <div className="mt-10 overflow-x-auto rounded-2xl border border-navy-200 bg-white shadow-soft">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Plan comparison"
+              className="mt-10 overflow-x-auto rounded-2xl border border-navy-200 bg-white shadow-soft"
+            >
               <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-navy-200">
@@ -1070,6 +1075,7 @@ function ComparisonCell({
         className={`inline-grid h-6 w-6 place-items-center rounded-full ${
           highlight ? 'bg-kaaty-500 text-white' : 'bg-kaaty-50 text-kaaty-600'
         }`}
+        role="img"
         aria-label="Included"
       >
         <Icon name="check" size={13} strokeWidth={3} />
@@ -1080,6 +1086,7 @@ function ComparisonCell({
     return (
       <span
         className="inline-grid h-6 w-6 place-items-center text-navy-300"
+        role="img"
         aria-label="Not included"
       >
         <Icon name="minus" size={14} strokeWidth={2.5} />
