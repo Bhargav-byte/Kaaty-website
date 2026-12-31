@@ -2458,6 +2458,7 @@ function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
                 <a
                   key={ic}
                   href={h}
+                  aria-label={`KAATY on ${ic}`}
                   className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-navy-200 transition-colors hover:bg-kaaty-500 hover:text-white"
                 >
                   <Icon name={ic} size={16} />
@@ -2467,9 +2468,9 @@ function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
           </div>
           {cols.map((c) => (
             <div key={c.h}>
-              <h4 className="font-display text-[13px] font-bold uppercase tracking-wider text-navy-300">
+              <h2 className="font-display text-[13px] font-bold uppercase tracking-wider text-navy-300">
                 {c.h}
-              </h4>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map(([l, href]) => (
                   <li key={l}>
