@@ -19,6 +19,10 @@ export function useRouter(): RouterContextType {
   return useContext(RouterContext)
 }
 
+function redirectLegacyPath(pathname: string): { pathname: string; redirected: boolean } {
+  return { pathname, redirected: false }
+}
+
 function resolveInitialLocation(): { pathname: string; search: string } {
   if (typeof window === 'undefined') {
     return { pathname: '/', search: '' }
@@ -29,23 +33,30 @@ function resolveInitialLocation(): { pathname: string; search: string } {
   if (hash.startsWith('#/')) {
     const raw = hash.slice(1) // e.g. "/pricing" or "/demo?source=hero"
     const [hPath, hSearch] = raw.split('?')
-    const fullTarget =
-      (hPath.startsWith('/') ? hPath : `/${hPath}`) + (hSearch ? `?${hSearch}` : '')
+    const rawPath = hPath.startsWith('/') ? hPath : `/${hPath}`
+    const { pathname } = redirectLegacyPath(rawPath)
+    const search = hSearch ? `?${hSearch}` : ''
+    const fullTarget = pathname + search
     try {
       window.history.replaceState({}, '', fullTarget)
     } catch {
       // Ignore if history state fails
     }
-    return {
-      pathname: hPath.startsWith('/') ? hPath : `/${hPath}`,
-      search: hSearch ? `?${hSearch}` : '',
+    return { pathname, search }
+  }
+
+  const rawPath = window.location.pathname || '/'
+  const search = window.location.search || ''
+  const { pathname, redirected } = redirectLegacyPath(rawPath)
+  if (redirected) {
+    try {
+      window.history.replaceState({}, '', pathname + search)
+    } catch {
+      // Ignore if history state fails
     }
   }
 
-  return {
-    pathname: window.location.pathname || '/',
-    search: window.location.search || '',
-  }
+  return { pathname, search }
 }
 
 export function Router({ children }: { children: React.ReactNode }) {
@@ -54,18 +65,31 @@ export function Router({ children }: { children: React.ReactNode }) {
   const navigate = useCallback((to: string, options?: { replace?: boolean }) => {
     if (typeof window === 'undefined') return
 
-    const [newPath, newSearch = ''] = to.split('?')
-    const formattedPath = newPath.startsWith('/') ? newPath : `/${newPath}`
-    const full = formattedPath + (newSearch ? `?${newSearch}` : '')
+    const [pathAndSearch, hashPart = ''] = to.split('#')
+    const [newPath, newSearch = ''] = pathAndSearch.split('?')
+    const rawFormattedPath = newPath.startsWith('/') ? newPath : `/${newPath}`
+    const { pathname: formattedPath, redirected } = redirectLegacyPath(rawFormattedPath)
+    const full =
+      formattedPath + (newSearch ? `?${newSearch}` : '') + (hashPart ? `#${hashPart}` : '')
 
-    if (options?.replace) {
+    if (options?.replace || redirected) {
       window.history.replaceState({}, '', full)
     } else {
       window.history.pushState({}, '', full)
     }
 
     setLoc({ pathname: formattedPath, search: newSearch ? `?${newSearch}` : '' })
-    window.scrollTo({ top: 0, behavior: 'auto' })
+
+    if (hashPart) {
+      setTimeout(() => {
+        const el = document.getElementById(hashPart)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' })
+        }
+      }, 60)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }, [])
 
   useEffect(() => {

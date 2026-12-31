@@ -165,6 +165,24 @@ body {
   }
 }
 
+@keyframes pricePop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  60% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.price-pop {
+  animation: pricePop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .gradient-text {
   background: linear-gradient(95deg, #ff6b00 0%, #ff8533 60%, #ffb066 100%);
   -webkit-background-clip: text;
@@ -206,7 +224,8 @@ body {
   }
   .animate-floaty,
   .animate-floaty2,
-  .animate-pulseDot {
+  .animate-pulseDot,
+  .price-pop {
     animation: none !important;
   }
 }
