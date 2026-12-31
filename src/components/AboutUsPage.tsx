@@ -107,7 +107,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
   const [bhargav, nishanth] = FOUNDERS
 
   return (
-    <main className="bg-[#FFFFFF] text-navy">
+    <div className="bg-[#FFFFFF] text-navy">
       {/* ── 1. Hero Section (Single H1 & Semantic Layout) ── */}
       <section className="relative overflow-hidden pt-[136px] pb-16 sm:pt-[152px] sm:pb-20 border-b border-navy-100 bg-gradient-to-b from-navy-50/40 via-white to-white">
         <div className="pointer-events-none absolute inset-0 grid-bg grid-bg-fade opacity-70" />
@@ -332,9 +332,6 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
             <Button as="a" href="/demo?source=about_cta" size="lg" icon="arrow-right">
               Book a Free Demo
             </Button>
-            <Button as="a" href="/pricing" variant="outline" size="lg">
-              View Plans & Pricing
-            </Button>
           </div>
         </Container>
       </section>
@@ -344,7 +341,7 @@ export function AboutUsPage({ onOpenJourney }: { onOpenJourney?: () => void }) {
         isOpen={internalJourneyOpen}
         onClose={() => setInternalJourneyOpen(false)}
       />
-    </main>
+    </div>
   )
 }
 

@@ -1,3 +1,5 @@
+import { ENTERPRISE_INTEGRATIONS } from '../data/integrationsData.ts'
+
 export type PageMetadata = {
   title: string
   description: string
@@ -39,16 +41,35 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
     twitterImage: DEFAULT_OG_IMAGE,
   },
   '/pricing': {
-    title: 'Kaaty Pricing — Transparent Plans for Every Food Business',
+    title: 'Pricing & Plan Configurator — KAATY Restaurant, Canteen & POS Software',
     description:
-      'Compare Kaaty Core, Growth, and Scale plans. Transparent POS billing, KDS, QR menu, and multi-outlet pricing with zero hidden fees.',
+      'Transparent per-outlet monthly pricing for KAATY Dash (₹299), Flow (₹799), and 360 (₹999), plus an interactive module configurator and custom Enterprise plans.',
     canonical: `${BASE_URL}/pricing`,
-    ogTitle: 'Kaaty Pricing — Plans for Every Food Business',
+    ogTitle: 'KAATY Pricing — Interactive SaaS Plan Configurator',
     ogDescription:
-      'Transparent pricing for single outlets, high-volume campuses, and enterprise food courts.',
+      'Pick KAATY Dash, Flow, or 360, or build your own custom module stack. Prices per outlet, per month, excluding taxes and hardware.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/enterprise': {
+    title: 'KAATY Enterprise — Multi-Outlet & Custom Rollouts',
+    description:
+      'Custom enterprise food-tech deployments with multi-outlet management, multi-brand controls, centralized dashboard, custom APIs, onboarding, and agreed priority support.',
+    canonical: `${BASE_URL}/enterprise`,
+    ogTitle: 'KAATY Enterprise — Contact Enterprise Sales',
+    ogDescription:
+      'Tailored deployments for restaurant chains, food courts, hospitality groups, and institutional campuses.',
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/demo': {
+    title: 'Book a Free Demo — Kaaty Food-Tech Platform',
+    description:
+      'Experience Kaaty in action. Request a customized live walkthrough tailored to your college canteen, food court, or restaurant.',
+    canonical: `${BASE_URL}/demo`,
+    ogTitle: 'See Kaaty in Action — Book a Free Demo',
+    ogDescription: 'A live, no-commitment walkthrough tailored to how your food business operates.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/book-demo': {
     title: 'Book a Free Demo — Kaaty Food-Tech Platform',
     description:
       'Experience Kaaty in action. Request a customized live walkthrough tailored to your college canteen, food court, or restaurant.',
@@ -264,56 +285,77 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
   },
   // Integrations
   '/integrations/easebuzz': {
-    title: 'Easebuzz Integration — Payment Gateway for Kaaty',
+    title: 'Easebuzz Integration — Payment Gateway & Split Settlements | KAATY',
     description:
-      'Automated split payouts, instant refund processing, and dynamic UPI QR billing powered by Easebuzz.',
+      'Automate UPI payments, split vendor settlements, and T+1 bank payouts with KAATY POS and Easebuzz payment gateway integration.',
     canonical: `${BASE_URL}/integrations/easebuzz`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/integrations/razorpay': {
-    title: 'Razorpay Integration — Kaaty Food-Tech Payments',
+    title: 'Razorpay Integration — Cards, NetBanking & UPI Checkout | KAATY',
     description:
-      'Accept credit cards, debit cards, net banking, and UPI payments seamlessly at counter and mobile checkout.',
+      'Accept credit cards, debit cards, net banking, and UPI payments seamlessly at counter and mobile checkout with KAATY and Razorpay.',
     canonical: `${BASE_URL}/integrations/razorpay`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/integrations/phonepe': {
-    title: 'PhonePe Integration — Dynamic QR Soundbox & Payments for Kaaty',
+    title: 'PhonePe Integration — Zero-Friction UPI Intent & Alerts | KAATY',
     description:
-      'Dynamic on-screen UPI QR codes with real-time soundbox audio payment confirmation directly at the billing desk.',
+      'Eliminate payment verification delays with instant UPI Intent billing, dynamic on-screen QR, and live status sync powered by PhonePe and KAATY.',
     canonical: `${BASE_URL}/integrations/phonepe`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/integrations/pine-labs': {
-    title: 'Pine Labs Integration — EDC Smart POS Hardware for Kaaty',
+    title: 'Pine Labs Integration — PAX A910S All-in-One Smart Terminal | KAATY',
     description:
-      'Sync billing totals directly to Pine Labs Plutus card machines with zero manual amount typing.',
+      'Accept card and contactless tap payments, print instant KOTs, and eliminate manual amount typing with Pine Labs PAX A910S and KAATY POS.',
     canonical: `${BASE_URL}/integrations/pine-labs`,
     ogImage: DEFAULT_OG_IMAGE,
   },
-  '/integrations/thermal-printer': {
-    title: 'Thermal Printer Integration — Kaaty ESC/POS Receipt Printing',
+  '/integrations/smart-token-boards': {
+    title: 'Smart Token Board Integration — Android TV & Cast Order Sync | KAATY',
     description:
-      'Support for 2-inch and 3-inch USB, Ethernet, and Bluetooth thermal printers for split-second receipt and KOT generation.',
-    canonical: `${BASE_URL}/integrations/thermal-printer`,
+      'Broadcast real-time order readiness tokens to commercial Android TVs and Google Cast displays with zero latency, powered by KAATY Token Board.',
+    canonical: `${BASE_URL}/integrations/smart-token-boards`,
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/integrations/self-order-kiosks': {
+    title: 'Self-Order Kiosk Integration — Touchscreen Counter Hardware | KAATY',
+    description:
+      'Bust peak-hour queues with touch-to-order hardware, built-in thermal printers, and automated UPI payment kiosks powered by KAATY.',
+    canonical: `${BASE_URL}/integrations/self-order-kiosks`,
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/integrations/whatsapp-automation': {
+    title: 'WhatsApp Automation Integration — Order Alerts & Digital Bills | KAATY',
+    description:
+      'Deliver instant food ready notifications, digital PDF receipts, and pickup updates directly to customers on WhatsApp with official Meta Business API.',
+    canonical: `${BASE_URL}/integrations/whatsapp-automation`,
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  '/integrations/swiggy-zomato': {
+    title: 'Swiggy & Zomato Integration — Unified Food Aggregator Sync | KAATY',
+    description:
+      'Manage Swiggy and Zomato online orders from a single screen. Synchronize menus, auto-route tickets to kitchen displays, and automate stockouts.',
+    canonical: `${BASE_URL}/integrations/swiggy-zomato`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/integrations/swiggy': {
-    title: 'Swiggy Integration — Two-Way Menu & Order Sync for Kaaty',
+    title: 'Swiggy Integration — Two-Way Menu & Order Sync | KAATY',
     description:
       'Receive Swiggy orders directly in your Kaaty KDS with automated stock marking and rider arrival alerts.',
     canonical: `${BASE_URL}/integrations/swiggy`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/integrations/zomato': {
-    title: 'Zomato Integration — Direct KDS Order Sync for Kaaty',
+    title: 'Zomato Integration — Direct KDS Order Sync | KAATY',
     description:
       'Auto-accept Zomato online orders into kitchen tickets without juggling multiple tablets.',
     canonical: `${BASE_URL}/integrations/zomato`,
     ogImage: DEFAULT_OG_IMAGE,
   },
   '/integrations/ondc': {
-    title: 'ONDC Integration — Open Network for Digital Commerce on Kaaty',
+    title: 'ONDC Network Integration — Open Digital Commerce Ordering | KAATY',
     description:
       'List your outlet catalog across buyer apps on the Open Network for Digital Commerce with zero middleman commissions.',
     canonical: `${BASE_URL}/integrations/ondc`,
@@ -322,6 +364,83 @@ export const ROUTE_METADATA: Record<string, PageMetadata> = {
 }
 
 export function generateJsonLd(cleanPath: string): object[] {
+  if (cleanPath === '/pricing') {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${BASE_URL}/pricing#webpage`,
+            url: `${BASE_URL}/pricing`,
+            name: 'Pricing & Plan Configurator — KAATY',
+            description:
+              'Transparent per-outlet monthly pricing for KAATY Dash (₹299), Flow (₹799), and 360 (₹999), excluding taxes and hardware. Custom pricing for Enterprise.',
+          },
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${BASE_URL}/pricing#software`,
+            name: 'KAATY Food-Tech Platform',
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web, Android, iOS',
+            offers: [
+              {
+                '@type': 'Offer',
+                name: 'KAATY Dash',
+                price: '299',
+                priceCurrency: 'INR',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: '299',
+                  priceCurrency: 'INR',
+                  unitText: 'outlet per month (excl. taxes & hardware)',
+                },
+              },
+              {
+                '@type': 'Offer',
+                name: 'KAATY Flow',
+                price: '799',
+                priceCurrency: 'INR',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: '799',
+                  priceCurrency: 'INR',
+                  unitText: 'outlet per month (excl. taxes & hardware)',
+                },
+              },
+              {
+                '@type': 'Offer',
+                name: 'KAATY 360',
+                price: '999',
+                priceCurrency: 'INR',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: '999',
+                  priceCurrency: 'INR',
+                  unitText: 'outlet per month (excl. taxes & hardware)',
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ]
+  }
+
+  if (cleanPath === '/enterprise') {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${BASE_URL}/enterprise#webpage`,
+        url: `${BASE_URL}/enterprise`,
+        name: 'KAATY Enterprise — Custom Platform Rollouts',
+        description:
+          'Custom enterprise deployments with multi-outlet management, multi-brand controls, centralized dashboard, custom APIs, onboarding, and agreed priority support.',
+      },
+    ]
+  }
+
   if (cleanPath === '/about-us' || cleanPath === '/about') {
     return [
       {
@@ -478,6 +597,85 @@ export function generateJsonLd(cleanPath: string): object[] {
         ],
       },
     ]
+  }
+
+  if (cleanPath.startsWith('/integrations/')) {
+    const slug = cleanPath.replace('/integrations/', '')
+    const data = ENTERPRISE_INTEGRATIONS[slug]
+    if (data) {
+      const canonicalUrl = `https://kaaty.co.in/integrations/${slug}`
+      return [
+        {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareApplication',
+              '@id': `${canonicalUrl}#software`,
+              name: `KAATY × ${data.name} Integration`,
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web, Android, iOS',
+              description: data.heroSub,
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'INR',
+                areaServed: {
+                  '@type': 'Country',
+                  name: 'India',
+                },
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: 'KAATY',
+                url: 'https://kaaty.co.in',
+                logo: 'https://kaaty.co.in/logo.png',
+                parentOrganization: {
+                  '@type': 'Organization',
+                  name: 'Benvora Groups Pvt. Ltd.',
+                  url: 'https://benvora.co.in',
+                },
+              },
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `${canonicalUrl}#faq`,
+              mainEntity: data.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.a,
+                },
+              })),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${canonicalUrl}#breadcrumb`,
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Home',
+                  item: 'https://kaaty.co.in',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Integrations',
+                  item: 'https://kaaty.co.in/#integrations',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: data.name,
+                  item: canonicalUrl,
+                },
+              ],
+            },
+          ],
+        },
+      ]
+    }
   }
 
   const schemas: object[] = [

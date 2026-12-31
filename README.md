@@ -129,6 +129,25 @@ npm run dev        # http://localhost:5173
 | `CONVEX_DEPLOYMENT`    | `.env.local` only      | Used by `npx convex dev` CLI |
 | `VITE_CONVEX_SITE_URL` | `.env.local` only      | Convex HTTP actions URL      |
 
+### Demo request verification
+
+Both forms require a public `VITE_TURNSTILE_SITE_KEY` at build time. Missing configuration leaves final submission disabled. Partial autosaves use a separate route and never consume the single-use token.
+
+Configure the following on the server handling the request (same-origin API or Worker):
+
+- `TURNSTILE_SECRET_KEY` for the matching widget.
+- `WORKER_SHARED_SECRET` matching the Convex HTTP action. Never expose either secret through a Vite variable.
+- `CONVEX_SITE_URL` pointing to the intended HTTP actions origin. The same-origin API also accepts the existing public `VITE_CONVEX_SITE_URL` when the server variable is absent. There is no default deployment.
+- Optional `TURNSTILE_HOSTNAMES`, a comma-separated replacement allowlist of exact hostnames without ports. Defaults cover kaaty.co.in and kaaty.online, including www. The widget action is `demo`.
+
+Use same-origin routes by default. For a separate Worker origin, check the host's connect-src policy and the Worker's CORS allowlist. The widget script and frame require https://challenges.cloudflare.com.
+
+Offline checks from the website root (Node 22.18+, installed dependencies, Edge for the browser check):
+
+```sh
+node scripts/test-turnstile-offline.mjs
+```
+
 ### Server-side (Convex Dashboard only)
 
 | Variable         | Where set                 | Description                                 |

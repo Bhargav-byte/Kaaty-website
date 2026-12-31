@@ -1,3 +1,4 @@
+import { Turnstile } from './components/Turnstile'
 import React from 'react'
 import { useQuery } from 'convex/react'
 import { api } from '../convex/_generated/api'
@@ -17,6 +18,11 @@ import { KaatyBusinessAppPage } from './components/KaatyBusinessAppPage'
 import { AboutUsPage } from './components/AboutUsPage'
 import { StartupJourneyModal } from './components/StartupJourneyModal'
 import { WhiteLabelPage } from './components/WhiteLabelPage'
+import { EnterpriseIntegrationPage } from './components/EnterpriseIntegrationPage'
+import { PricingPage } from './components/PricingPage'
+import { EnterprisePage } from './components/EnterprisePage'
+import { formatINR, parsePricingEnquiryParams } from './data/pricing'
+import { ENTERPRISE_INTEGRATIONS } from './data/integrationsData'
 import { ProductIndustriesSection } from './components/ProductIndustriesSection'
 import { IndustrySolutionCard } from './components/IndustrySolutionCard'
 import { INDUSTRY_SOLUTIONS } from './data/industrySolutions'
@@ -30,6 +36,7 @@ type ContainerProps = {
 type ButtonVariant = 'primary' | 'dark' | 'outline' | 'ghostLight' | 'soft' | 'whatsapp'
 type ButtonSize = 'sm' | 'md' | 'lg'
 type ButtonProps = {
+  disabled?: boolean
   children?: React.ReactNode
   variant?: ButtonVariant
   size?: ButtonSize
@@ -101,6 +108,7 @@ function Container({ className = '', children }: ContainerProps) {
 }
 
 function Button({
+  disabled,
   children,
   variant = 'primary',
   size = 'md',
@@ -171,7 +179,7 @@ function Button({
     )
   }
   return (
-    <button type={type} onClick={handleClick} className={cls}>
+    <button type={type} disabled={disabled} onClick={handleClick} className={cls}>
       {inner}
     </button>
   )
@@ -858,77 +866,116 @@ const INTEGRATION_PAGES = {
   easebuzz: {
     name: 'Easebuzz',
     icon: 'wallet',
-    category: 'Payments',
+    category: 'Payments & Settlements',
     dot: '#5B2EE0',
-    title: 'Collect payments seamlessly with Easebuzz',
+    title: 'Instant UPI, Split Settlements & Payouts with Easebuzz',
     sub: 'Accept UPI, cards and netbanking with instant settlement and automated reconciliation inside Kaaty.',
     what: [
-      'Real-time UPI confirmation at the counter — no fake screenshots.',
-      'Automated reconciliation against every order.',
-      'Instant settlement visibility in your dashboard.',
+      'Real-time UPI confirmation at the counter — zero fake screenshots.',
+      'Automated multi-vendor split settlements directly into bank accounts.',
+      'Instant settlement visibility and reconciliation in your dashboard.',
     ],
   },
   razorpay: {
     name: 'Razorpay',
     icon: 'credit-card',
-    category: 'Payments',
+    category: 'Payments & Settlements',
     dot: '#0C2451',
-    title: 'Power checkout with Razorpay',
-    sub: 'Offer every popular payment method and reconcile each transaction automatically against your Kaaty orders.',
+    title: 'Cards, NetBanking & UPI Checkout with Razorpay',
+    sub: 'Offer 100+ popular payment methods and reconcile each transaction automatically against your Kaaty orders.',
     what: [
       'UPI, cards, wallets and netbanking out of the box.',
-      'Payment links for pre-orders and deposits.',
-      'Auto-matched payouts and settlements.',
+      'Payment links for pre-orders, catering and deposits.',
+      'Auto-matched payouts and batch settlements.',
     ],
   },
   phonepe: {
     name: 'PhonePe',
     icon: 'smartphone',
-    category: 'Payments',
+    category: 'Payments & Settlements',
     dot: '#5F259F',
-    title: 'Accept PhonePe in a tap',
+    title: 'Zero-Friction UPI Intent & Soundbox with PhonePe',
     sub: 'Let customers pay with PhonePe UPI and see confirmations land in your ledger in real time.',
     what: [
-      'Instant UPI confirmation, fraud-proof.',
-      'QR and intent-based payment flows.',
-      'Reconciled automatically per order.',
+      'Instant UPI confirmation and audio soundbox sync.',
+      '1-tap app-to-app UPI intent checkout flows.',
+      'Reconciled automatically per order token.',
     ],
   },
   'pine-labs': {
     name: 'Pine Labs',
     icon: 'printer',
-    category: 'Hardware',
+    category: 'Smart Terminals & Displays',
     dot: '#0B7F5B',
-    title: 'Deep native Pine Labs integration',
-    sub: 'Run billing, card processing and receipts from a single Pine Labs smart Android terminal.',
+    title: 'PAX A910S All-in-One Payment + KOT Terminal',
+    sub: 'Run billing, card processing and receipts from a single Pine Labs smart Android handheld terminal.',
     what: [
-      'Look up mobile orders on the terminal.',
-      'Process cards and print receipts in one device.',
-      'No double entry between POS and terminal.',
+      'Look up orders and bill table-side on the terminal.',
+      'Swipe, tap cards, scan UPI and print receipts in one device.',
+      'Zero double-entry mistakes between POS and card EDC.',
     ],
   },
-  'thermal-printers': {
-    name: 'Thermal Printers',
-    icon: 'printer',
-    category: 'Hardware',
-    dot: '#475569',
-    title: 'Works with any thermal printer',
-    sub: 'Print itemised bills, KOTs and tokens on standard thermal and kitchen printers — wired or Bluetooth.',
+  'smart-token-boards': {
+    name: 'Smart Token Boards',
+    icon: 'tv',
+    category: 'Smart Terminals & Displays',
+    dot: '#0F172A',
+    title: 'Live Order Token Displays for Android TV',
+    sub: 'Broadcast Preparing vs. Ready order tokens live to any Android TV, Chromecast, or smart monitor with audio chimes.',
     what: [
-      'Auto-print KOTs to the right station.',
-      'Customisable bill and token layouts.',
-      'Bluetooth printing from mobile devices.',
+      'Plug-and-play app for any Android TV or Fire TV stick.',
+      'Audible bell chime and voice number announcements.',
+      'Eliminates counter crowd congestion and name shouting.',
+    ],
+  },
+  'self-order-kiosks': {
+    name: 'Self-Order Kiosks',
+    icon: 'scan-line',
+    category: 'Smart Terminals & Displays',
+    dot: '#FF6B00',
+    title: 'Interactive Touchscreen & Kiosk Hardware',
+    sub: 'Cut counter queues in half and boost order value by 22% with commercial touchscreen kiosks.',
+    what: [
+      'Visual touch menu with automatic addon upselling.',
+      'Integrated dynamic UPI QR and EDC card payments.',
+      'Tamper-proof kiosk lockdown mode for public self-ordering.',
+    ],
+  },
+  'whatsapp-automation': {
+    name: 'WhatsApp Automation',
+    icon: 'message-circle',
+    category: 'Automation & Channels',
+    dot: '#25D366',
+    title: 'Automated Order Alerts & Digital Bills on WhatsApp',
+    sub: 'Send instant order confirmations, food ready alerts, and paperless digital receipts directly via official WhatsApp Business API.',
+    what: [
+      '98% message open rate for instant pickup alerts.',
+      'Eco-friendly digital PDF receipts save thousands on paper.',
+      'One-click customer re-ordering and review collection.',
+    ],
+  },
+  'swiggy-zomato': {
+    name: 'Swiggy & Zomato',
+    icon: 'bike',
+    category: 'Automation & Channels',
+    dot: '#E23744',
+    title: 'Unified Swiggy & Zomato Aggregator Order Sync',
+    sub: 'Auto-accept delivery orders, route tickets directly to kitchen displays (KDS), and synchronize stockouts across both apps.',
+    what: [
+      'Single screen for dine-in, takeaway, Swiggy, and Zomato.',
+      '1-click live inventory stockout sync across portals.',
+      'Automated rider dispatch and commission reconciliation.',
     ],
   },
   swiggy: {
     name: 'Swiggy',
     icon: 'bike',
-    category: 'Marketplaces',
+    category: 'Automation & Channels',
     dot: '#FC8019',
-    title: 'Accept Swiggy orders on one screen',
+    title: 'Direct Swiggy Order Integration',
     sub: 'Pull Swiggy orders straight into Kaaty — accept, bill, KOT and mark ready without app-shuffling.',
     what: [
-      'One-click accept into your POS.',
+      'One-click or automated accept into your POS.',
       'Auto-generate KOTs for the kitchen.',
       'Mark items out of stock instantly.',
     ],
@@ -936,9 +983,9 @@ const INTEGRATION_PAGES = {
   zomato: {
     name: 'Zomato',
     icon: 'utensils',
-    category: 'Marketplaces',
+    category: 'Automation & Channels',
     dot: '#E23744',
-    title: 'Manage Zomato orders inside Kaaty',
+    title: 'Direct Zomato Order Integration',
     sub: 'Every Zomato order flows into the same screen as dine-in and QR — no missed tickets, ever.',
     what: [
       'Unified queue with all channels.',
@@ -949,21 +996,43 @@ const INTEGRATION_PAGES = {
   ondc: {
     name: 'ONDC',
     icon: 'network',
-    category: 'Marketplaces',
+    category: 'Automation & Channels',
     dot: '#1F8A5B',
-    title: 'Go live on ONDC with Kaaty',
-    sub: 'List your outlet on India open network for digital commerce and receive orders directly into Kaaty.',
+    title: 'Direct Open-Network Ordering on ONDC',
+    sub: 'List your outlet on India’s open network for digital commerce and receive orders directly with zero middleman commissions.',
     what: [
-      'Direct ONDC order ingestion.',
-      'Commission-light reach to new customers.',
-      'Same unified order workflow.',
+      'Direct ONDC order ingestion with low commission fees.',
+      'Presence across buyer apps like Paytm, Magicpin, and Ola.',
+      'Same unified kitchen workflow and open logistics sync.',
     ],
   },
+  'thermal-printers': {
+    name: 'Thermal Printers',
+    icon: 'printer',
+    category: 'Smart Terminals & Displays',
+    dot: '#475569',
+    title: 'Works with any thermal printer',
+    sub: 'Print itemised bills, KOTs and tokens on standard thermal printers.',
+    what: ['58mm and 80mm ESC/POS compatibility.'],
+  },
 }
+
 const INTEGRATION_GROUPS = [
-  { label: 'Payments', icon: 'credit-card', items: ['easebuzz', 'razorpay', 'phonepe'] },
-  { label: 'Hardware', icon: 'printer', items: ['pine-labs', 'thermal-printers'] },
-  { label: 'Marketplaces', icon: 'shopping-bag', items: ['swiggy', 'zomato', 'ondc'] },
+  {
+    label: 'Payments & Settlements',
+    icon: 'credit-card',
+    items: ['easebuzz', 'razorpay', 'phonepe'],
+  },
+  {
+    label: 'Smart Terminals & Displays',
+    icon: 'monitor',
+    items: ['pine-labs', 'smart-token-boards', 'self-order-kiosks'],
+  },
+  {
+    label: 'Automation & Channels',
+    icon: 'message-circle',
+    items: ['whatsapp-automation', 'swiggy-zomato', 'ondc'],
+  },
 ]
 
 /* ============================================================
@@ -1014,29 +1083,66 @@ const MENU_SOLUTIONS = [
 
 const MENU_INTEGRATIONS = [
   {
-    group: 'Payments',
+    group: 'Payments & Settlements',
     icon: 'credit-card',
     items: [
-      { name: 'Easebuzz', slug: 'easebuzz' },
-      { name: 'Razorpay', slug: 'razorpay' },
-      { name: 'PhonePe', slug: 'phonepe' },
+      {
+        name: 'Easebuzz',
+        slug: 'easebuzz',
+        desc: 'Instant UPI, split settlements & T+1 payouts',
+      },
+      {
+        name: 'Razorpay',
+        slug: 'razorpay',
+        desc: 'Cards, NetBanking & UPI checkouts',
+      },
+      {
+        name: 'PhonePe',
+        slug: 'phonepe',
+        desc: 'Zero-friction UPI Intent & instant alerts',
+      },
     ],
   },
   {
-    group: 'Hardware',
-    icon: 'printer',
+    group: 'Smart Terminals & Displays',
+    icon: 'cpu',
     items: [
-      { name: 'Pine Labs', slug: 'pine-labs' },
-      { name: 'Thermal Printers', slug: 'thermal-printers' },
+      {
+        name: 'Pine Labs',
+        slug: 'pine-labs',
+        desc: 'PAX A910S all-in-one payment & KOT terminal',
+      },
+      {
+        name: 'Smart Token Boards',
+        slug: 'smart-token-boards',
+        desc: 'Android TV & Google Cast live order displays',
+      },
+      {
+        name: 'Self-Order Kiosks',
+        slug: 'self-order-kiosks',
+        desc: 'Touchscreen ordering & counter line-busting',
+      },
     ],
   },
   {
-    group: 'Marketplaces',
-    icon: 'shopping-bag',
+    group: 'Automation & Channels',
+    icon: 'zap',
     items: [
-      { name: 'Swiggy', slug: 'swiggy' },
-      { name: 'Zomato', slug: 'zomato' },
-      { name: 'ONDC', slug: 'ondc' },
+      {
+        name: 'WhatsApp Automation',
+        slug: 'whatsapp-automation',
+        desc: 'Order alerts & digital receipts on WhatsApp',
+      },
+      {
+        name: 'Swiggy & Zomato',
+        slug: 'swiggy-zomato',
+        desc: 'Unified food aggregator menu & order sync',
+      },
+      {
+        name: 'ONDC Network',
+        slug: 'ondc',
+        desc: 'Direct open-network restaurant ordering',
+      },
     ],
   },
 ]
@@ -1160,27 +1266,31 @@ function SolutionsMenu() {
 
 function IntegrationsMenu() {
   return (
-    <div className="grid grid-cols-3 gap-3 p-4">
+    <div className="grid grid-cols-3 gap-5 p-5">
       {MENU_INTEGRATIONS.map((c) => (
-        <div key={c.group}>
-          <div className="mb-2 flex items-center gap-2 px-1">
-            <Icon name={c.icon} size={15} className="text-kaaty-500" />
+        <div key={c.group} className="flex flex-col">
+          <div className="mb-2.5 flex items-center gap-2 px-2">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-kaaty-50 text-kaaty-600 ring-1 ring-kaaty-100/60">
+              <Icon name={c.icon} size={14} />
+            </span>
             <span className="text-[11px] font-bold uppercase tracking-wider text-navy-500">
               {c.group}
             </span>
           </div>
-          <ul className="space-y-0.5">
+          <div className="flex flex-col gap-1">
             {c.items.map((i) => (
-              <li key={i.slug}>
-                <a
-                  href={`/integrations/${i.slug}`}
-                  className="block rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-navy-700 transition-colors hover:bg-kaaty-50 hover:text-kaaty-700"
-                >
+              <a
+                key={i.slug}
+                href={`/integrations/${i.slug}`}
+                className="group rounded-lg p-2 transition-all duration-200 hover:bg-navy-50/70"
+              >
+                <div className="text-[13.5px] font-semibold text-navy-800 transition-colors group-hover:text-kaaty-600">
                   {i.name}
-                </a>
-              </li>
+                </div>
+                <div className="mt-0.5 text-[11.5px] leading-snug text-navy-500">{i.desc}</div>
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
       ))}
     </div>
@@ -1201,7 +1311,7 @@ type MenuConfig = { width: string; render: () => React.ReactElement }
 const MENUS: Record<string, MenuConfig> = {
   Products: { width: 'w-[600px]', render: ProductsMenu },
   Solutions: { width: 'w-[540px]', render: SolutionsMenu },
-  Integrations: { width: 'w-[600px]', render: IntegrationsMenu },
+  Integrations: { width: 'w-[760px]', render: IntegrationsMenu },
   Resources: { width: 'w-[360px]', render: ResourcesMenu },
 }
 
@@ -1225,11 +1335,14 @@ function Logo({ light = false }) {
 }
 
 function Navbar() {
+  const { pathname } = useRouter()
+  const cleanPath = pathname.replace(/\/$/, '') || '/'
   const [scrolled, setScrolled] = React.useState(false)
   const [open, setOpen] = React.useState<string | null>(null)
   const [mobile, setMobile] = React.useState(false)
   const [mAcc, setMAcc] = React.useState<string | null>(null)
   const closeT = React.useRef<number | null>(null)
+  const darkTop = cleanPath === '/enterprise' && !scrolled
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -1270,14 +1383,20 @@ function Navbar() {
         }`}
       >
         <Container className="flex h-[72px] items-center justify-between">
-          <Logo />
+          <Logo light={darkTop} />
 
           <nav className="hidden items-center gap-0.5 lg:flex" onMouseLeave={leave}>
             {dropdowns.map((k) => (
               <div key={k} onMouseEnter={() => enter(k)} className="relative">
                 <button
                   className={`flex items-center gap-1 rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
-                    open === k ? 'text-kaaty-600' : 'text-navy-800 hover:text-kaaty-600'
+                    darkTop
+                      ? open === k
+                        ? 'text-kaaty-400'
+                        : 'text-white/90 hover:text-white'
+                      : open === k
+                        ? 'text-kaaty-600'
+                        : 'text-navy-800 hover:text-kaaty-600'
                   }`}
                 >
                   {k}
@@ -1285,7 +1404,11 @@ function Navbar() {
                     name="chevron-down"
                     size={15}
                     className={`transition-transform duration-200 ${
-                      open === k ? 'rotate-180 text-kaaty-500' : 'text-navy-400'
+                      open === k
+                        ? 'rotate-180 text-kaaty-400'
+                        : darkTop
+                          ? 'text-white/60'
+                          : 'text-navy-400'
                     }`}
                   />
                 </button>
@@ -1293,14 +1416,17 @@ function Navbar() {
             ))}
             <a
               href="/pricing"
-              className="rounded-lg px-3.5 py-2 text-[14.5px] font-semibold text-navy-800 transition-colors hover:text-kaaty-600"
+              className={`rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
+                darkTop ? 'text-white/90 hover:text-white' : 'text-navy-800 hover:text-kaaty-600'
+              }`}
             >
               Pricing
             </a>
-
             <a
               href="/about"
-              className="rounded-lg px-3.5 py-2 text-[14.5px] font-semibold text-navy-800 transition-colors hover:text-kaaty-600"
+              className={`rounded-lg px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
+                darkTop ? 'text-white/90 hover:text-white' : 'text-navy-800 hover:text-kaaty-600'
+              }`}
             >
               About Us
             </a>
@@ -1345,7 +1471,9 @@ function Navbar() {
             </Button>
             <button
               onClick={() => setMobile(true)}
-              className="grid h-[36px] w-[36px] sm:h-10 sm:w-10 place-items-center rounded-xl text-navy ring-1 ring-inset ring-navy-200 lg:hidden"
+              className={`grid h-[36px] w-[36px] sm:h-10 sm:w-10 place-items-center rounded-xl ring-1 ring-inset lg:hidden ${
+                darkTop ? 'text-white ring-white/25' : 'text-navy ring-navy-200'
+              }`}
               aria-label="Open menu"
             >
               <Icon name="menu" size={20} />
@@ -1460,19 +1588,24 @@ function Navbar() {
                       )}
                       {k === 'Integrations' &&
                         MENU_INTEGRATIONS.map((c) => (
-                          <div key={c.group} className="px-2 py-1.5">
+                          <div key={c.group} className="px-2 py-2">
                             <div className="text-[11px] font-bold uppercase tracking-wider text-navy-400">
                               {c.group}
                             </div>
-                            <div className="mt-1 flex flex-wrap gap-1.5">
+                            <div className="mt-1.5 flex flex-col gap-1.5">
                               {c.items.map((i) => (
                                 <a
                                   key={i.slug}
                                   href={`/integrations/${i.slug}`}
                                   onClick={() => setMobile(false)}
-                                  className="rounded-md bg-navy-50 px-2 py-1 text-[12.5px] text-navy-700"
+                                  className="flex flex-col rounded-lg bg-navy-50/70 px-3 py-2 text-left transition-colors hover:bg-navy-100/70"
                                 >
-                                  {i.name}
+                                  <span className="text-[13px] font-semibold text-navy-800">
+                                    {i.name}
+                                  </span>
+                                  <span className="text-[11px] leading-tight text-navy-500">
+                                    {i.desc}
+                                  </span>
                                 </a>
                               ))}
                             </div>
@@ -2223,247 +2356,6 @@ function IndustrySolutions() {
   )
 }
 
-const PLAN_COLS = [
-  {
-    key: 'core',
-    name: 'Core',
-    desc: 'Single outlets moving off paper books.',
-    cta: 'Book A Demo',
-    popular: false,
-  },
-  {
-    key: 'growth',
-    name: 'Growth',
-    desc: 'High-volume restaurants, courts & canteens.',
-    cta: 'Book A Demo',
-    popular: true,
-  },
-  {
-    key: 'scale',
-    name: 'Scale',
-    desc: 'Multi-outlet franchise chains & campuses.',
-    cta: 'Contact Sales',
-    popular: false,
-  },
-]
-const PRICE_FEATURES = [
-  { name: 'Unlimited Users & Terminals', core: true, growth: true, scale: true },
-  { name: 'Cloud + Offline Billing', core: true, growth: true, scale: true },
-  { name: 'Inventory Module', core: true, growth: true, scale: true },
-  { name: '80+ Live Reports', core: true, growth: true, scale: true },
-  { name: 'In-built CRM & Loyalty', core: true, growth: true, scale: true },
-  { name: 'Visual KDS Panels', core: false, growth: true, scale: true },
-  { name: 'Scan & QR Table Ordering', core: false, growth: true, scale: true },
-  { name: 'Anti-Fraud UPI Sync', core: false, growth: true, scale: true },
-  { name: 'Smart TV Token Displays', core: false, growth: true, scale: true },
-  { name: 'Pine Labs POS Integration', core: false, growth: true, scale: true },
-  { name: 'White-Label Customer App', core: false, growth: false, scale: true },
-  { name: 'Closed-Loop Student Wallets', core: false, growth: false, scale: true },
-  { name: 'On-Demand Feature Engineering', core: false, growth: false, scale: true },
-  { name: '24/7 Dedicated Support', core: false, growth: false, scale: true },
-]
-
-function Cell({ on }: { on: boolean }) {
-  return on ? (
-    <span className="mx-auto grid h-6 w-6 place-items-center rounded-full bg-kaaty-50 text-kaaty-600">
-      <Icon name="check" size={14} strokeWidth={3} />
-    </span>
-  ) : (
-    <span className="mx-auto grid h-6 w-6 place-items-center rounded-full bg-navy-50 text-navy-300">
-      <Icon name="x" size={13} strokeWidth={2.5} />
-    </span>
-  )
-}
-
-function Pricing({ compact = false }: { compact?: boolean }) {
-  const [showAll, setShowAll] = React.useState(false)
-  const rows = showAll ? PRICE_FEATURES : PRICE_FEATURES.slice(0, 9)
-  return (
-    <section
-      id="pricing"
-      className={`border-y border-navy-100 bg-navy-50/40 ${compact ? 'pt-[128px] pb-24 sm:pt-[144px]' : 'py-24 sm:py-28'}`}
-    >
-      <Container>
-        <SectionHead
-          eyebrow="Plans & pricing"
-          title={
-            <>
-              Pricing that <span className="gradient-text">scales with you</span>
-            </>
-          }
-          sub="A clear breakdown of what each plan offers. Prices are tailored to your outlets — book a demo for an exact, localized quote."
-        />
-        <div className="mx-auto mt-14 max-w-5xl overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-soft">
-          <div className="grid grid-cols-[1.4fr_repeat(3,1fr)] border-b border-navy-100">
-            <div className="hidden p-6 sm:block">
-              <div className="font-display text-[18px] font-extrabold text-navy">Key Features</div>
-              <div className="mt-1 text-[12.5px] text-navy-400">What each plan includes</div>
-            </div>
-            <div className="p-4 text-center sm:hidden">
-              <div className="font-display text-[14px] font-bold text-navy">Plans</div>
-            </div>
-            {PLAN_COLS.map((p) => (
-              <div
-                key={p.key}
-                className={`relative p-4 text-center sm:p-6 ${p.popular ? 'bg-navy-900 text-white' : ''}`}
-              >
-                {p.popular && (
-                  <span className="absolute right-2 top-2 rounded-full bg-kaaty-500 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-white">
-                    Popular
-                  </span>
-                )}
-                <div
-                  className={`font-display text-[17px] font-extrabold sm:text-[20px] ${p.popular ? 'text-white' : 'text-navy'}`}
-                >
-                  {p.name}
-                </div>
-                <div
-                  className={`mt-1 hidden text-[11.5px] leading-snug sm:block ${p.popular ? 'text-navy-300' : 'text-navy-400'}`}
-                >
-                  {p.desc}
-                </div>
-                <a
-                  href={`/demo?source=pricing_${p.key}`}
-                  className={`mt-3 inline-flex w-full items-center justify-center rounded-lg px-3 py-2 text-[12px] font-bold transition-all ${
-                    p.popular
-                      ? 'bg-kaaty-500 text-white hover:bg-kaaty-400'
-                      : 'bg-white text-kaaty-700 ring-1 ring-inset ring-kaaty-200 hover:bg-kaaty-50'
-                  }`}
-                >
-                  {p.cta}
-                </a>
-              </div>
-            ))}
-          </div>
-          {rows.map((f, i) => (
-            <div
-              key={f.name}
-              className={`grid grid-cols-[1.4fr_repeat(3,1fr)] items-center ${i % 2 ? 'bg-navy-50/40' : ''}`}
-            >
-              <div className="px-4 py-3.5 text-[12.5px] font-medium text-navy-700 sm:px-6 sm:text-[14px]">
-                {f.name}
-              </div>
-              <div className="px-2 py-3.5">
-                <Cell on={f.core} />
-              </div>
-              <div className="px-2 py-3.5">
-                <Cell on={f.growth} />
-              </div>
-              <div className="px-2 py-3.5">
-                <Cell on={f.scale} />
-              </div>
-            </div>
-          ))}
-          <button
-            onClick={() => setShowAll((s) => !s)}
-            className="flex w-full items-center justify-center gap-1.5 border-t border-navy-100 py-4 text-[13.5px] font-semibold text-kaaty-600 transition-colors hover:bg-kaaty-50"
-          >
-            {showAll ? 'Show less' : 'Show all features'}{' '}
-            <Icon name={showAll ? 'chevron-up' : 'chevron-down'} size={16} />
-          </button>
-        </div>
-        <p className="mx-auto mt-6 max-w-3xl rounded-xl bg-white px-5 py-3.5 text-center text-[13px] text-navy-500 ring-1 ring-navy-100">
-          <span className="font-semibold text-navy-700">Note:</span> Local pricing may vary based on
-          your region & currency. Contact us for accurate, localized rates.
-        </p>
-      </Container>
-    </section>
-  )
-}
-
-function PricingPage() {
-  return (
-    <>
-      <Pricing compact />
-      <FAQ />
-      <DemoForm />
-    </>
-  )
-}
-
-const FAQS = [
-  {
-    q: 'Is Kaaty just a POS, or a full platform?',
-    a: 'Kaaty is a complete food-business operating system. POS billing is one module — alongside KDS, mobile ordering, QR, kiosks, token boards, inventory, CRM, vendor management, analytics and custom development.',
-  },
-  {
-    q: 'Can I start with one product and add more later?',
-    a: 'Absolutely. Every module works standalone and snaps into the rest of the platform whenever you are ready — no migration, no re-training.',
-  },
-  {
-    q: 'Does it integrate with Pine Labs and payment gateways?',
-    a: 'Yes. Kaaty has deep native Pine Labs integration plus Easebuzz, Razorpay, PhonePe, Cashfree and Paytm — with real-time, fraud-proof UPI confirmation.',
-  },
-  {
-    q: 'Will you build custom features for my business?',
-    a: 'Yes — this is where Kaaty stands apart. Our engineering team builds bespoke workflows, dashboards, websites, white-label apps and campus integrations tailored to you.',
-  },
-  {
-    q: 'Can Kaaty manage multiple branches from one screen?',
-    a: 'Yes. The Business App gives owners live multi-outlet aggregation, automated settlements and master menu management across your entire chain.',
-  },
-  {
-    q: 'How quickly can we go live?',
-    a: 'Most outlets go live the same week. We handle menu setup, data import and staff training so there is zero downtime.',
-  },
-]
-
-function FAQ() {
-  const [open, setOpen] = React.useState(0)
-  return (
-    <section className="border-t border-navy-100 bg-navy-50/40 py-24 sm:py-28">
-      <Container>
-        <SectionHead
-          eyebrow="FAQ"
-          title={
-            <>
-              Questions, <span className="gradient-text">answered</span>
-            </>
-          }
-          sub="Everything you need to know before booking a demo."
-        />
-        <div className="mx-auto mt-12 max-w-3xl space-y-3">
-          {FAQS.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <div
-                key={i}
-                className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
-                  isOpen ? 'border-kaaty-200 shadow-soft' : 'border-navy-100'
-                }`}
-              >
-                <button
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
-                >
-                  <span className="font-display text-[15.5px] font-bold text-navy sm:text-[17px]">
-                    {f.q}
-                  </span>
-                  <span
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${isOpen ? 'bg-kaaty-500 text-white' : 'bg-navy-50 text-navy-600'}`}
-                  >
-                    <Icon name={isOpen ? 'minus' : 'plus'} size={17} />
-                  </span>
-                </button>
-                <div
-                  className="grid transition-all duration-300 ease-out"
-                  style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-navy-500 sm:px-6">
-                      {f.a}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </Container>
-    </section>
-  )
-}
-
 function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
   const cols = [
     {
@@ -2491,8 +2383,9 @@ function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
     {
       h: 'Company',
       links: [
-        ['About Us', '/about'],
         ['Pricing', '/pricing'],
+        ['Enterprise', '/enterprise'],
+        ['About Us', '/about'],
         ['Resources', '/resources'],
         ['Book a Demo', '/demo?source=footer'],
       ],
@@ -2565,6 +2458,7 @@ function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
                 <a
                   key={ic}
                   href={h}
+                  aria-label={`KAATY on ${ic}`}
                   className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-navy-200 transition-colors hover:bg-kaaty-500 hover:text-white"
                 >
                   <Icon name={ic} size={16} />
@@ -2574,9 +2468,9 @@ function FinalCTA({ showCtaBanner = true }: { showCtaBanner?: boolean }) {
           </div>
           {cols.map((c) => (
             <div key={c.h}>
-              <h4 className="font-display text-[13px] font-bold uppercase tracking-wider text-navy-300">
+              <h2 className="font-display text-[13px] font-bold uppercase tracking-wider text-navy-300">
                 {c.h}
-              </h4>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {c.links.map(([l, href]) => (
                   <li key={l}>
@@ -2692,7 +2586,7 @@ function HeroVisual({ kind = 'pos' }: HeroVisualProps) {
   )
 }
 
-function SubHero({ eyebrow, title, sub, cta = 'Take a Free Demo', visual = 'pos' }: SubHeroProps) {
+function SubHero({ eyebrow, title, sub, cta = 'Book a Free Demo', visual = 'pos' }: SubHeroProps) {
   return (
     <section className="relative overflow-hidden pt-[120px] sm:pt-[136px]">
       <div className="pointer-events-none absolute inset-0 grid-bg grid-bg-fade" />
@@ -2713,9 +2607,6 @@ function SubHero({ eyebrow, title, sub, cta = 'Take a Free Demo', visual = 'pos'
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button as="a" href="/demo?source=subhero" size="lg" icon="arrow-right">
                 {cta}
-              </Button>
-              <Button as="a" href="/pricing" size="lg" variant="outline">
-                View Pricing
               </Button>
             </div>
           </div>
@@ -3036,6 +2927,35 @@ type DemoFormData = {
   message: string
 }
 
+function demoSource() {
+  const { search, hash } = window.location
+  const params = new URLSearchParams(search || hash.split('?')[1] || '')
+  const source = params.get('source')
+  const map: Record<string, string> = {
+    pricing_compare: 'Compare Plan',
+    pricing_configurator: 'Customize Plan',
+    pricing_dash: 'Pricing: KAATY Dash',
+    pricing_flow: 'Pricing: KAATY Flow',
+    pricing_360: 'Pricing: KAATY 360',
+    pricing_custom: 'Pricing: Custom Plan',
+    enterprise_page: 'Enterprise Plan',
+    header_nav: 'Header Navigation',
+    mobile_menu: 'Mobile Menu',
+    hero: 'Homepage Hero',
+    engineering_consultation: 'Feature: Engineering',
+    footer: 'Footer Link',
+    bottom_cta: 'Bottom Get Started CTA',
+    subhero: 'Product/Solution Hero',
+    integration_page: 'Integration Page',
+    solutions_hub: 'Solutions Hub',
+    solutions_hub_bottom: 'Solutions Hub Bottom',
+  }
+  if (source) return Object.prototype.hasOwnProperty.call(map, source) ? map[source] : source
+  if (params.has('modules')) return 'Customize Plan'
+  const industry = params.get('industry')
+  return industry ? 'Industry: ' + industry : 'Direct Book Demo'
+}
+
 function DemoForm() {
   const [countryCode, setCountryCode] = React.useState('+91')
   const [countryDropdownOpen, setCountryDropdownOpen] = React.useState(false)
@@ -3117,6 +3037,15 @@ function DemoForm() {
   }, [])
 
   const [industryContext] = React.useState<string | null>(initialIndustry)
+  const pricingContext = React.useMemo(() => {
+    if (typeof window === 'undefined') return null
+    try {
+      const parsed = parsePricingEnquiryParams(window.location.search)
+      return parsed.calculation
+    } catch {
+      return null
+    }
+  }, [])
   const [form, setForm] = React.useState<DemoFormData>({
     name: '',
     business: '',
@@ -3127,6 +3056,8 @@ function DemoForm() {
   })
   const [sent, setSent] = React.useState(false)
   const [loading, setLoading] = React.useState(false)
+  const [turnstileToken, setToken] = React.useState('')
+  const [verificationAttempt, retryVerification] = React.useState(0)
   const [submitError, setSubmitError] = React.useState<string | null>(null)
   const [err, setErr] = React.useState<Partial<Record<keyof DemoFormData, number>>>({})
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -3144,38 +3075,6 @@ function DemoForm() {
 
     const timer = setTimeout(async () => {
       try {
-        let sourceStr = 'Direct Book Demo'
-        const queryStr =
-          window.location.search ||
-          (window.location.hash.includes('?') ? '?' + window.location.hash.split('?')[1] : '')
-        if (queryStr.includes('industry=')) {
-          const indMatch = queryStr.match(/[?&]industry=([^&]*)/)
-          if (indMatch) {
-            sourceStr = `Industry: ${decodeURIComponent(indMatch[1])}`
-          }
-        } else if (queryStr.includes('source=')) {
-          const match = queryStr.match(/[?&]source=([^&]*)/)
-          if (match) {
-            const val = decodeURIComponent(match[1])
-            const map: Record<string, string> = {
-              pricing_core: 'Pricing: Core',
-              pricing_growth: 'Pricing: Growth',
-              pricing_scale: 'Pricing: Scale',
-              header_nav: 'Header Navigation',
-              mobile_menu: 'Mobile Menu',
-              hero: 'Homepage Hero',
-              engineering_consultation: 'Feature: Engineering',
-              footer: 'Footer Link',
-              bottom_cta: 'Bottom Get Started CTA',
-              subhero: 'Product/Solution Hero',
-              integration_page: 'Integration Page',
-              solutions_hub: 'Solutions Hub',
-              solutions_hub_bottom: 'Solutions Hub Bottom',
-            }
-            sourceStr = map[val] || val
-          }
-        }
-
         // SECURITY: Partial saves also route through the Cloudflare Worker.
         // The Worker forwards with X-Kaaty-Worker-Secret server-side.
         const partialEndpoint = import.meta.env.VITE_DEMO_PARTIAL_INGRESS_URL || '/api/demo-partial'
@@ -3193,7 +3092,8 @@ function DemoForm() {
             email: form.email.trim() || undefined,
             type: form.type || undefined,
             message: form.message.trim() || undefined,
-            source: sourceStr,
+            selectedModules: pricingContext?.selectedModules,
+            source: demoSource(),
           }),
         })
 
@@ -3206,7 +3106,7 @@ function DemoForm() {
       }
     }, 1500)
     return () => clearTimeout(timer)
-  }, [form, partialId, sent, countryCode])
+  }, [form, partialId, sent, countryCode, pricingContext])
 
   const startedRef = React.useRef(false)
 
@@ -3245,38 +3145,13 @@ function DemoForm() {
       trackEvent('demo_form_error', { error_fields: Object.keys(er) })
       return
     }
+    if (loading || !turnstileToken) return
     setLoading(true)
     setSubmitError(null)
 
-    // Parse source from search query or legacy hash if it exists
-    let sourceStr = 'Direct Book Demo'
-    const queryStr =
-      window.location.search ||
-      (window.location.hash.includes('?') ? '?' + window.location.hash.split('?')[1] : '')
-    if (queryStr.includes('source=')) {
-      const match = queryStr.match(/[?&]source=([^&]*)/)
-      if (match) {
-        const val = decodeURIComponent(match[1])
-        const map: Record<string, string> = {
-          pricing_core: 'Pricing: Core',
-          pricing_growth: 'Pricing: Growth',
-          pricing_scale: 'Pricing: Scale',
-          header_nav: 'Header Navigation',
-          mobile_menu: 'Mobile Menu',
-          hero: 'Homepage Hero',
-          engineering_consultation: 'Feature: Engineering',
-          footer: 'Footer Link',
-          bottom_cta: 'Bottom Get Started CTA',
-          subhero: 'Product/Solution Hero',
-          integration_page: 'Integration Page',
-        }
-        sourceStr = map[val] || val
-      }
-    }
-
     try {
       // SECURITY: Must call the Cloudflare Worker, never the Convex URL directly.
-      // Cloudflare Worker enforces: Turnstile + rate limiting + WORKER_SHARED_SECRET.
+      // The default same-origin API forwards the module IDs to Convex.
       // The secret is held server-side in the Worker; the browser never sees it.
       const ingressEndpoint = import.meta.env.VITE_DEMO_INGRESS_URL || '/api/demo-request'
 
@@ -3291,9 +3166,11 @@ function DemoForm() {
           business: form.business.trim(),
           phone: `${countryCode} ${form.phone.trim()}`,
           email: form.email.trim(),
+          turnstileToken,
           type: form.type,
           message: form.message.trim() || undefined,
-          source: sourceStr,
+          selectedModules: pricingContext?.selectedModules,
+          source: demoSource(),
         }),
       })
 
@@ -3305,6 +3182,8 @@ function DemoForm() {
       trackEvent('demo_form_submit', { business_type: form.type })
       setSent(true)
     } catch {
+      setToken('')
+      retryVerification((n) => n + 1)
       setSubmitError('Something went wrong. Please try again.')
     } finally {
       setLoading(false)
@@ -3371,6 +3250,48 @@ function DemoForm() {
                     <span>
                       Tailored walkthrough configured for <strong>{industryContext}</strong>
                     </span>
+                  </div>
+                )}
+                {pricingContext && (
+                  <div
+                    data-testid="demo-pricing-summary"
+                    className="mt-6 rounded-2xl border border-kaaty-200 bg-kaaty-50/60 p-4 text-[13.5px]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-navy-950 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+                          {pricingContext.planLabel}
+                        </span>
+                        <span className="font-display text-[16px] font-extrabold text-navy tabular-nums">
+                          {formatINR(pricingContext.monthlyTotal)}
+                          <span className="text-[12px] font-medium text-navy-500">/outlet/mo</span>
+                        </span>
+                      </div>
+                      <a
+                        href={`/pricing?modules=${pricingContext.selectedModules.join(',')}`}
+                        className="text-[12px] font-semibold text-kaaty-700 underline underline-offset-2 hover:text-kaaty-800"
+                      >
+                        Edit selection
+                      </a>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {pricingContext.moduleDetails.map((m) => (
+                        <span
+                          key={m.id}
+                          className="rounded-md border border-kaaty-200/80 bg-white px-2 py-0.5 text-[12px] font-medium text-navy-700"
+                        >
+                          {m.name} ({formatINR(m.monthlyPrice)})
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-navy-500">
+                      <span>Excl. taxes &amp; hardware</span>
+                      {pricingContext.savings > 0 && (
+                        <span className="font-semibold text-emerald-700">
+                          Bundle savings: −{formatINR(pricingContext.savings)}/mo
+                        </span>
+                      )}
+                    </div>
                   </div>
                 )}
                 <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
@@ -3620,13 +3541,23 @@ function DemoForm() {
                     </span>
                     Protected — we never share your details.
                   </div>
-                  {submitError && <p className="text-[13px] text-red-500">{submitError}</p>}
+                  <Turnstile key={verificationAttempt} onToken={setToken} />
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700"
+                    >
+                      <Icon name="alert-triangle" size={16} className="mt-0.5 shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
                   <Button
                     as="button"
                     type="submit"
+                    disabled={loading || !turnstileToken}
                     size="lg"
                     icon={loading ? undefined : 'arrow-right'}
-                    className={loading ? 'opacity-70 cursor-not-allowed' : ''}
+                    className={loading || !turnstileToken ? 'opacity-70 cursor-not-allowed' : ''}
                   >
                     {loading ? 'Submitting…' : 'Submit'}
                   </Button>
@@ -4160,16 +4091,14 @@ function renderRoute(pathname: string) {
   const cleanPath = pathname.replace(/\/$/, '') || '/'
   const seg = cleanPath.split('/').filter(Boolean)
   if (seg.length === 0) return <Home />
-  if (seg[0] === 'pricing') {
-    trackEvent('pricing_view')
-    return <PricingPage />
-  }
+  if (seg[0] === 'pricing') return <PricingPage />
+  if (seg[0] === 'enterprise') return <EnterprisePage />
   if (seg[0] === 'resources') return <ResourcesPage />
   if (seg[0] === 'about' || seg[0] === 'about-us') {
     trackEvent('page_view', { path: `/${seg[0]}` })
     return <AboutUsPage />
   }
-  if (seg[0] === 'demo') return <ContactPage />
+  if (seg[0] === 'demo' || seg[0] === 'book-demo') return <ContactPage />
   if (seg[0] === 'products' && seg[1]) {
     const prodSlug = seg[1] === 'analytics' ? 'business' : seg[1]
 
@@ -4228,13 +4157,22 @@ function renderRoute(pathname: string) {
     }
     return <NotFound />
   }
-  if (
-    seg[0] === 'integrations' &&
-    seg[1] &&
-    INTEGRATION_PAGES[seg[1] as keyof typeof INTEGRATION_PAGES]
-  ) {
-    trackEvent('integration_page_view', { integration_slug: seg[1] })
-    return <IntegrationPage slug={seg[1]} />
+  if (seg[0] === 'integrations') {
+    if (seg[1] === 'thermal-printers' || seg[1] === 'thermal-printer') {
+      if (typeof window !== 'undefined') {
+        window.history.replaceState(null, '', '/products/pos#hardware')
+      }
+      return <KaatyPosPage />
+    }
+    if (seg[1] && ENTERPRISE_INTEGRATIONS[seg[1]]) {
+      trackEvent('integration_page_view', { integration_slug: seg[1] })
+      return <EnterpriseIntegrationPage slug={seg[1]} />
+    }
+    if (seg[1] && INTEGRATION_PAGES[seg[1] as keyof typeof INTEGRATION_PAGES]) {
+      trackEvent('integration_page_view', { integration_slug: seg[1] })
+      return <IntegrationPage slug={seg[1]} />
+    }
+    return <NotFound />
   }
   return <NotFound />
 }
@@ -4254,9 +4192,11 @@ function App() {
     return () => cleanupScroll()
   }, [pathname])
 
-  // Scroll to top on navigation
+  // Scroll to top on navigation (unless navigating to a hash anchor)
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
   }, [pathname])
 
   useReveal()

@@ -1,5 +1,6 @@
 import { Container, Button, SectionHead } from './Primitives'
 import { Icon } from './Icon'
+import { ProductIndustriesSection } from './ProductIndustriesSection'
 import {
   PremiumPosGridUi,
   PremiumKdsUi,
@@ -18,7 +19,7 @@ export function KaatyPosPage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-8">
             <div className="max-w-2xl">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-kaaty-500/10 px-3.5 py-1.5 text-[13px] font-bold text-kaaty-700">
-                <Icon name="monitor" size={16} /> Kaaty POS
+                <Icon name="monitor" size={16} /> Kaaty POS — Billing built for peak-hour speed
               </div>
               <h1 className="font-display text-[44px] font-extrabold leading-[1.05] tracking-tight text-navy-900 sm:text-[56px] lg:text-[64px]">
                 The complete operating system for <br />
@@ -489,6 +490,101 @@ export function KaatyPosPage() {
           </div>
         </Container>
       </section>
+
+      {/* 9.5 HARDWARE COMPATIBILITY & THERMAL PRINTERS */}
+      <section id="hardware" className="py-24 bg-navy-50/50 border-t border-navy-100">
+        <Container>
+          <SectionHead
+            align="center"
+            eyebrow="HARDWARE COMPATIBILITY"
+            title={
+              <>
+                Plug-and-play with your existing{' '}
+                <span className="gradient-text">printers & terminals</span>
+              </>
+            }
+            sub="No proprietary hardware lock-in. Kaaty POS pairs seamlessly with standard 58mm and 80mm ESC/POS thermal printers, smart Android terminals, cash drawers, and barcode scanners."
+          />
+
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-navy-100 bg-white p-7 shadow-soft">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
+                <Icon name="printer" size={24} />
+              </span>
+              <h3 className="mt-5 font-display text-[18px] font-bold text-navy-900">
+                58mm & 80mm ESC/POS Printers
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-navy-600">
+                High-speed thermal receipt & KOT printing. Compatible with Epson, TVS, NGX,
+                Posiflex, Everycom, and generic USB, LAN/Ethernet, and Bluetooth printers.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-navy-500">
+                <span className="rounded bg-navy-50 px-2 py-0.5">USB</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Ethernet LAN</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Bluetooth</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Wi-Fi</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-navy-100 bg-white p-7 shadow-soft">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
+                <Icon name="cpu" size={24} />
+              </span>
+              <h3 className="mt-5 font-display text-[18px] font-bold text-navy-900">
+                Smart Android POS Terminals
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-navy-600">
+                Turn handheld billing machines into full POS stations. Turnkey support for Pine Labs
+                (PAX A910S, A920) and Sunmi (V2s, T2, D2s) with built-in printers.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-navy-500">
+                <span className="rounded bg-navy-50 px-2 py-0.5">Pine Labs</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Sunmi</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">PAX</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-navy-100 bg-white p-7 shadow-soft">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
+                <Icon name="route" size={24} />
+              </span>
+              <h3 className="mt-5 font-display text-[18px] font-bold text-navy-900">
+                Multi-Station KOT Routing
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-navy-600">
+                Automatic split printing across multiple stations simultaneously: Bar, Grill,
+                Pantry, and Bakery KOTs route to distinct printers with auto-cutter support.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-navy-500">
+                <span className="rounded bg-navy-50 px-2 py-0.5">Kitchen KOT</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Bar KOT</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Auto-Cutter</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-navy-100 bg-white p-7 shadow-soft">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-kaaty-50 text-kaaty-600 ring-1 ring-inset ring-kaaty-100">
+                <Icon name="scan-line" size={24} />
+              </span>
+              <h3 className="mt-5 font-display text-[18px] font-bold text-navy-900">
+                Cash Drawers & Scanners
+              </h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-navy-600">
+                Standard RJ11 kick-out interface triggers automatic cash drawer opening upon cash
+                settlement. 1D/2D barcode and QR scanner integration for rapid SKU lookups.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold text-navy-500">
+                <span className="rounded bg-navy-50 px-2 py-0.5">RJ11 Kick</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Barcode 1D/2D</span>
+                <span className="rounded bg-navy-50 px-2 py-0.5">Scale Sync</span>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 9.6 CROSS-LINKED RELEVANT INDUSTRIES */}
+      <ProductIndustriesSection productSlug="pos" productName="Kaaty POS" />
 
       {/* 10. FINAL CTA */}
       <section className="py-24 lg:py-32 bg-white">
